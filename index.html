@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#101014" media="(prefers-color-scheme: dark)" />
 <title>WeBridge · 사전예약</title>
-<meta name="description" content="국제커플을 위한 선물·송금 앱 WeBridge. 상대 나라 선물부터 송금까지, 자국 카드로 3초 만에. 사전예약하고 $10 크레딧을 받으세요." />
+<meta name="description" content="국제커플을 위한 현지 선물 배송·AI 감정 번역 앱 WeBridge. 상대 나라 현지 선물 배송부터 AI 감정·맥락 번역까지, 자국 카드로 3초 만에. 사전예약하고 $10 크레딧을 받으세요. ($10 크레딧은 정식 출시 후 첫 현지 선물 주문 시 사용 가능, 출시일로부터 90일 유효, 1인 1회)" />
 <meta property="og:title" content="WeBridge · 국제커플 사전예약" />
-<meta property="og:description" content="국경이 사랑을 막지 못하게. 상대 나라 선물부터 송금까지, 자국 카드로 3초 만에." />
+<meta property="og:description" content="국경이 사랑을 막지 못하게. 상대 나라 현지 선물 배송과 AI 감정·맥락 번역까지, 자국 카드로 3초 만에." />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <style>
@@ -70,9 +70,9 @@ a{color:inherit}
 @media (max-width:430px){.wrap{width:calc(100% - 32px)}}
 
 /* anchors clear the sticky header */
-#pain,#simulate,#feature,#trust,#business,#faq,#waitlist{scroll-margin-top:84px}
+#pain,#simulate,#feature,#trust,#business,#team,#faq,#waitlist{scroll-margin-top:84px}
 @media (max-width:899px){
-  #pain,#simulate,#feature,#trust,#business,#faq,#waitlist{scroll-margin-top:120px}
+  #pain,#simulate,#feature,#trust,#business,#team,#faq,#waitlist{scroll-margin-top:120px}
 }
 
 /* ---------- header ---------- */
@@ -284,6 +284,7 @@ a{color:inherit}
 .chip[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-ink)}
 .chip[aria-pressed="true"] span{color:var(--blue-ink);opacity:.8}
 .gifts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:600px){.gifts{grid-template-columns:repeat(3,1fr)}}
 .gift{
   display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
   column-gap:10px;align-items:center;text-align:left;
@@ -428,6 +429,11 @@ a{color:inherit}
 .opt[aria-pressed="true"] .cap{background:var(--blue);border-color:var(--blue)}
 .opt[aria-pressed="true"] .cap svg{opacity:1}
 .opt[aria-pressed="true"] .t{color:var(--blue-ink)}
+.opts.ld .opt,.opts.four .opt{align-items:center;padding:12px 13px}
+.opts.ld .cap,.opts.four .cap{margin-top:0}
+.opts.ld{grid-template-columns:1fr}
+.opts.four{grid-template-columns:1fr 1fr}
+@media (min-width:640px){.opts.ld{grid-template-columns:1fr 1fr 1fr}.opts.four{grid-template-columns:repeat(4,1fr)}}
 .f-row{display:grid;gap:12px;grid-template-columns:1fr}
 @media (min-width:560px){.f-row{grid-template-columns:1fr 1fr}}
 .consent{
@@ -449,6 +455,17 @@ a{color:inherit}
 .consent input:focus-visible + .cbox{outline:2px solid var(--blue);outline-offset:2px}
 .submit{width:100%;margin-top:22px}
 .privacy{margin-top:12px;font-size:12px;color:var(--muted);font-weight:500;text-align:center;line-height:1.6}
+.privacy-box{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);padding:0 14px}
+.privacy-box summary{cursor:pointer;padding:12px 0;font-size:12.5px;font-weight:800;color:var(--sub);min-height:44px;display:flex;align-items:center}
+.privacy-box ul{margin:0 0 10px;padding-left:16px;font-size:12px;color:var(--sub);line-height:1.65;font-weight:500}
+.privacy-box li+li{margin-top:4px}
+.privacy-box p{font-size:11.5px;color:var(--muted);line-height:1.6;padding-bottom:12px;font-weight:500}
+.credit-note{margin-top:10px;font-size:12px;color:var(--muted);font-weight:600;line-height:1.55}
+.hero .credit-note{position:relative;margin-top:12px}
+.team-card{margin-top:22px;display:inline-flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:var(--shadow-sm)}
+.team-lbl{font-size:12px;font-weight:800;color:var(--muted)}
+.team-card b{font-size:19px;font-weight:800}
+.foot .op{margin-top:4px;font-weight:700;color:var(--sub)}
 
 .done{display:none}
 .done.on{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
@@ -561,6 +578,7 @@ a{color:inherit}
       <a href="#pain" data-i18n="nav.how">소개</a>
       <a href="#feature" data-i18n="nav.features">기능</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#team" data-i18n="nav.team">팀</a>
       <a href="#waitlist" class="nav-join" data-i18n="nav.join">사전예약</a>
     </nav>
 
@@ -585,9 +603,9 @@ a{color:inherit}
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <span class="pill" data-i18n="hero.pill">국제커플을 위한 선물·송금</span>
+      <span class="pill" data-i18n="hero.pill">1단계 · 해외 현지 선물 배송 + AI 감정·맥락 번역</span>
       <h1 data-i18n="hero.h1">국경이 사랑을<br>막지 <em>못하게.</em></h1>
-      <p class="hero-lead" data-i18n="hero.lead">상대 나라 선물부터 송금까지, 자국 카드로 3초 만에.</p>
+      <p class="hero-lead" data-i18n="hero.lead">상대 나라 현지 선물 배송부터 AI 감정·맥락 번역까지, 자국 카드로 3초 만에.</p>
       <p class="hero-desc" data-i18n="hero.desc">한국 카드로 스웨덴 꽃집에 결제가 되지 않아 기념일을 미뤄 본 적 있다면, 이 앱이 필요합니다.</p>
 
       <div class="cta-row">
@@ -599,6 +617,7 @@ a{color:inherit}
         </button>
         <a class="btn ghost" href="#simulate" data-i18n="cta.ghost">어떻게 보내는지 보기</a>
       </div>
+      <p class="credit-note" data-i18n="credit.note">정식 출시 후 첫 현지 선물 주문 시 사용 가능 · 출시일로부터 90일 유효 · 1인 1회</p>
 
       <p class="counter"><span class="live" aria-hidden="true"></span><span data-i18n="hero.counter">지금 사전예약 오픈 중이에요</span></p>
 
@@ -631,8 +650,8 @@ a{color:inherit}
       </div>
 
       <div class="stats">
-        <div class="stat"><b class="num" data-i18n="stat.1b">전 세계</b><span data-i18n="stat.1s">어느 나라 커플이든, 국경을 넘어 선물·송금</span></div>
-        <div class="stat"><b class="num">0.3%</b><span data-i18n="stat.2s">커플 지갑 환전 수수료</span></div>
+        <div class="stat"><b class="num" data-i18n="stat.1b">전 세계</b><span data-i18n="stat.1s">어느 나라 장거리 커플이든, 국경을 넘어 현지 선물 배송</span></div>
+        <div class="stat"><b class="num" data-i18n="stat.2b">1단계</b><span data-i18n="stat.2s">해외 현지 선물 배송 + AI 감정·맥락 번역</span></div>
         <div class="stat"><b class="num" data-i18n="stat.3b">3초</b><span data-i18n="stat.3s">자국 카드로 결제 끝</span></div>
       </div>
     </div>
@@ -655,8 +674,8 @@ a{color:inherit}
         </article>
         <article class="pain-card reveal d2">
           <span class="idx">02</span>
-          <h3 data-i18n="pain.2h">커피 한 잔 보내려다<br>수수료 2만 원 낼 때</h3>
-          <p data-i18n="pain.2p">3만 원을 보내자고 2만 원을 내면, 그건 선물이 아니라 수수료 영수증이 됩니다. 작은 마음일수록 더 아깝죠.</p>
+          <h3 data-i18n="pain.2h">주소도 메뉴도<br>현지 언어라 주문을 포기할 때</h3>
+          <p data-i18n="pain.2p">현지 꽃집 사이트는 현지어로만 되어 있고, 배송지 주소와 메시지 카드도 낯선 언어입니다. 번역기를 돌려도 결제창 앞에서 또 막히죠.</p>
         </article>
         <article class="pain-card reveal d3">
           <span class="idx">03</span>
@@ -665,7 +684,7 @@ a{color:inherit}
         </article>
       </div>
 
-      <p class="note reveal" data-i18n="pain.note">2025년 다문화 혼인은 2만 1,399건으로 전체 혼인의 8.9%였습니다. 국제커플은 이제 특별한 경우가 아닙니다. (국가데이터처)</p>
+      <p class="note reveal" data-i18n="pain.note">서로 다른 나라에 살면 사랑은 가까워도 결제·언어·시간대가 매일 국경을 넘어야 합니다. WeBridge는 장거리 국제커플이 마주하는 그 세 가지 벽에서 시작했습니다.</p>
     </div>
   </section>
 
@@ -717,11 +736,6 @@ a{color:inherit}
                 <span class="g-name" id="cardName">로컬 기프트카드</span>
                 <span class="g-price num" data-price="card">400 kr</span>
               </button>
-              <button class="gift" type="button" data-gift="cash" aria-pressed="false">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="15" r="1.3" fill="currentColor"/></svg>
-                <span class="g-name" data-i18n="gift.cash">현금 용돈</span>
-                <span class="g-price num" data-price="cash">1,000 kr</span>
-              </button>
             </div>
           </div>
         </div>
@@ -760,7 +774,7 @@ a{color:inherit}
         </div>
       </div>
 
-      <p class="note reveal" data-i18n="sim.note">예시 환율은 1달러당 1,380원 · 10.5크로나 · 155엔으로 계산했어요. 은행 송금은 수수료 2만 원 상당에 환전 스프레드 3%를 가정했습니다. 실제 결제는 그날 환율로 정산됩니다.</p>
+      <p class="note reveal" data-i18n="sim.note">예시 환율은 1달러당 1,380원 · 10.5크로나 · 155엔으로 계산했어요. 은행 송금은 수수료 2만 원 상당과 환전 비용 3%를 가정한 비교 예시입니다. 실제 결제는 그날 환율로 정산됩니다.</p>
     </div>
   </section>
 
@@ -769,8 +783,8 @@ a{color:inherit}
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow reveal" data-i18n="feat.eyebrow">핵심 기능</span>
-        <h2 class="h2 reveal" data-i18n="feat.h2">선물이 도착하게<br>만드는 세 가지</h2>
-        <p class="lead reveal" data-i18n="feat.lead">돈을 보내는 앱이 아니라, 마음이 상대 나라에 도착하는 앱입니다. 세 기능이 그 한 가지를 위해 붙어 있습니다.</p>
+        <h2 class="h2 reveal" data-i18n="feat.h2">1단계 핵심 서비스<br>두 가지와 다음 단계</h2>
+        <p class="lead reveal" data-i18n="feat.lead">돈을 보내는 앱이 아니라, 마음이 상대 나라에 도착하는 앱입니다. 1단계 핵심 서비스는 해외 현지 선물 배송과 AI 감정·맥락 번역입니다.</p>
       </div>
 
       <div class="feat-grid">
@@ -778,25 +792,25 @@ a{color:inherit}
           <span class="ic" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2 20.5 7.6v8.8L12 20.8 3.5 16.4V7.6L12 3.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.5 7.6 12 12l8.5-4.4M12 12v8.8" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
           </span>
-          <h3 data-i18n="feat.1h">자국 카드로 결제,<br>현지에서 도착</h3>
+          <h3 data-i18n="feat.1h">해외 현지 선물 배송,<br>자국 카드로 결제</h3>
           <p data-i18n="feat.1p">당신은 자국 카드로 결제하고, 상대 도시의 꽃집·베이커리는 현지 통화로 정산받습니다. 배송과 바우처 확인까지 WeBridge가 끝까지 봅니다.</p>
           <span class="tag" data-i18n="feat.1tag">자국 카드 → 현지 배송·바우처</span>
         </article>
         <article class="feat reveal d2">
           <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><rect x="2.8" y="6" width="18.4" height="12.5" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M2.8 10.2h18.4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="14.9" r="1.3" fill="currentColor"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6v3.4M12 17v3.4M4.6 12H3M21 12h-1.6M6.6 6.6 5.4 5.4M17.4 6.6l1.2-1.2M6.6 17.4 5.4 18.6M17.4 17.4l1.2 1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.7"/></svg>
           </span>
-          <h3 data-i18n="feat.2h">커플 공동<br>데이트 월렛</h3>
-          <p data-i18n="feat.2p">두 사람이 한 지갑에 데이트 비용을 함께 넣고 같이 씁니다. 환전은 0.3% 초저환율로, 은행 스프레드의 10분의 1입니다.</p>
-          <span class="tag" data-i18n="feat.2tag">공동 지갑 · 0.3%</span>
+          <h3 data-i18n="feat.2h">AI 감정·맥락 번역 &amp;<br>기억 카드</h3>
+          <p data-i18n="feat.2p">관계와 호칭, 대화의 맥락을 알고 문장을 다시 씁니다. 연인에게는 다정하게, 어머님께는 공손하게. 받은 말은 엽서처럼 기억 카드에 남습니다.</p>
+          <span class="tag" data-i18n="feat.2tag">관계와 맥락을 아는 번역</span>
         </article>
         <article class="feat reveal d3">
           <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6v3.4M12 17v3.4M4.6 12H3M21 12h-1.6M6.6 6.6 5.4 5.4M17.4 6.6l1.2-1.2M6.6 17.4 5.4 18.6M17.4 17.4l1.2 1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2.8" y="6" width="18.4" height="12.5" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M2.8 10.2h18.4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="14.9" r="1.3" fill="currentColor"/></svg>
           </span>
-          <h3 data-i18n="feat.3h">AI 감정 번역 &amp;<br>기억 카드</h3>
-          <p data-i18n="feat.3p">관계와 호칭을 알고 문장을 다시 씁니다. 연인에게는 다정하게, 어머님께는 공손하게. 받은 말은 엽서처럼 기억 카드에 남습니다.</p>
-          <span class="tag" data-i18n="feat.3tag">관계를 아는 번역</span>
+          <h3 data-i18n="feat.3h">공동 지갑·송금<br>(준비 중)</h3>
+          <p data-i18n="feat.3p">정식 라이선스 송금사 제휴를 통해 출시를 목표로 준비 중인 기능입니다. 1단계에서는 제공하지 않습니다.</p>
+          <span class="tag" data-i18n="feat.3tag">로드맵 · 라이선스 제휴 후 출시 목표</span>
         </article>
       </div>
     </div>
@@ -815,7 +829,7 @@ a{color:inherit}
         <article class="trust-card reveal d1">
           <span class="idx">01</span>
           <h3 data-i18n="trust.1h">결제 전에 네 줄만 보여드립니다</h3>
-          <p data-i18n="trust.1p">금액, 환율, 도착 예정 시각, 수수료. 숨은 스프레드나 나중에 붙는 비용은 받지 않습니다.</p>
+          <p data-i18n="trust.1p">금액, 환율, 도착 예정 시각, 수수료. 숨은 수수료나 나중에 붙는 비용은 받지 않습니다.</p>
         </article>
         <article class="trust-card reveal d2">
           <span class="idx">02</span>
@@ -840,7 +854,7 @@ a{color:inherit}
         <article class="trust-card reveal d3">
           <span class="idx">06</span>
           <h3 data-i18n="trust.6h">허가를 확인한 뒤 문을 엽니다</h3>
-          <p data-i18n="trust.6p">출시 전 외환거래와 전자금융 관련 법률 검토를 거치고, 필요한 허가를 확보한 뒤 서비스를 시작합니다.</p>
+          <p data-i18n="trust.6p">출시 전 관련 법률 검토와 필요한 허가 확인을 거칩니다. 공동 지갑·송금은 정식 라이선스 송금사 제휴를 통해서만 출시합니다.</p>
         </article>
       </div>
     </div>
@@ -860,21 +874,21 @@ a{color:inherit}
           <div class="amt" data-i18n="biz.1amt">10%<span>중개</span></div>
           <div>
             <h3 data-i18n="biz.1h">선물 중개 수수료</h3>
-            <p data-i18n="biz.1p">자국 카드로 결제하고, 현지 사장님께는 현지 통화로 정산합니다. 해외 결제·배송·도착 확인까지 한 번에 맡기고, 환전 스프레드는 받지 않습니다.</p>
-          </div>
-        </div>
-        <div class="biz-row reveal">
-          <div class="amt" data-i18n="biz.2amt">0.3%<span>지갑</span></div>
-          <div>
-            <h3 data-i18n="biz.2h">커플 지갑 환전 수수료</h3>
-            <p data-i18n="biz.2p">두 사람이 함께 쓰는 공동 지갑의 환전 수수료입니다. 은행 스프레드의 10분의 1로, 자주 쓸수록 이득이 커집니다.</p>
+            <p data-i18n="biz.1p">자국 카드로 결제하고, 현지 꽃집·베이커리는 현지 통화로 정산받습니다. 해외 결제·배송·도착 확인까지 한 번에 맡기며, 결제 전에 수수료를 모두 보여드립니다.</p>
           </div>
         </div>
         <div class="biz-row reveal">
           <div class="amt" data-i18n="biz.3amt">월 4,900원<span>구독</span></div>
           <div>
             <h3 data-i18n="biz.3h">커플 플러스 구독</h3>
-            <p data-i18n="biz.3p">기억 카드 무제한 보관, AI 감정 번역 무제한, 기념일 자동 준비. 여기에 제휴 정산 리베이트와 기념일 큐레이션 수수료가 더해집니다.</p>
+            <p data-i18n="biz.3p">기억 카드 무제한 보관, AI 감정·맥락 번역 무제한, 기념일 자동 준비. 여기에 제휴 정산 리베이트와 기념일 큐레이션 수수료가 더해집니다.</p>
+          </div>
+        </div>
+        <div class="biz-row reveal">
+          <div class="amt" data-i18n="biz.2amt">향후<span>지갑·송금</span></div>
+          <div>
+            <h3 data-i18n="biz.2h">공동 지갑·송금 수수료 (준비 중)</h3>
+            <p data-i18n="biz.2p">정식 라이선스 송금사 제휴를 통해 출시를 목표로 준비 중입니다. 1단계에는 제공하지 않으며, 수수료는 제휴 조건이 확정되면 공개합니다.</p>
           </div>
         </div>
       </div>
@@ -883,6 +897,21 @@ a{color:inherit}
         <span data-i18n="goal.1">1차 목표 · 카드 발송 <b>300건</b></span>
         <span data-i18n="goal.2">수신자 열람률 <b>60%</b></span>
         <span data-i18n="goal.3">4주 내 재발송 <b>30%</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="sec" id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow reveal" data-i18n="team.eyebrow">운영 주체</span>
+        <h2 class="h2 reveal" data-i18n="team.h2">장거리 연애의 벽을<br>직접 겪은 팀이 만듭니다</h2>
+        <p class="lead reveal" data-i18n="team.p">WeBridge 팀은 실제 국제 장거리 연애를 하며 겪은 선물 결제·배송·소통의 벽을 해결하기 위해 시작했습니다. 1단계에서는 해외 현지 선물 배송과 AI 감정·맥락 번역에 집중하고, 공동 지갑·송금은 정식 라이선스 송금사 제휴를 통해 출시를 목표로 준비하고 있습니다.</p>
+      </div>
+      <div class="team-card reveal">
+        <span class="team-lbl" data-i18n="team.opLabel">운영 주체</span>
+        <b data-i18n="team.opName">WeBridge 팀</b>
       </div>
     </div>
   </section>
@@ -902,7 +931,7 @@ a{color:inherit}
             <span class="faq-q" data-i18n="faq.q1">사전예약에 돈이 드나요?</span>
             <span class="faq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
           </summary>
-          <p class="faq-a" data-i18n="faq.a1">아니요. 사전예약은 출시 알림을 받는 것뿐이고 결제는 없습니다. 출시되면 첫 선물에 쓸 수 있는 $10 크레딧을 넣어드립니다.</p>
+          <p class="faq-a" data-i18n="faq.a1">아니요. 사전예약은 출시 알림을 받는 것뿐이고 결제는 없습니다. 출시되면 첫 현지 선물 주문에 쓸 수 있는 $10 크레딧을 넣어드립니다. (정식 출시 후 첫 현지 선물 주문 시 사용 가능 · 출시일로부터 90일 유효 · 1인 1회)</p>
         </details>
         <details class="faq-item">
           <summary>
@@ -930,7 +959,7 @@ a{color:inherit}
             <span class="faq-q" data-i18n="faq.q5">수수료는 얼마인가요?</span>
             <span class="faq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
           </summary>
-          <p class="faq-a" data-i18n="faq.a5">선물은 중개 수수료 10%, 커플 공동 지갑 환전은 0.3%입니다. 커플 플러스 구독은 월 4,900원이고, 환전 스프레드는 따로 받지 않습니다.</p>
+          <p class="faq-a" data-i18n="faq.a5">선물은 중개 수수료 10%, 커플 플러스 구독은 월 4,900원입니다. 공동 지갑·송금은 정식 라이선스 송금사 제휴를 통해 출시를 목표로 준비 중이며, 1단계에서는 제공하지 않습니다.</p>
         </details>
         <details class="faq-item">
           <summary>
@@ -944,7 +973,7 @@ a{color:inherit}
             <span class="faq-q" data-i18n="faq.q7">$10 크레딧과 무료 티어는 뭔가요?</span>
             <span class="faq-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
           </summary>
-          <p class="faq-a" data-i18n="faq.a7">사전예약하면 출시 때 첫 선물에 쓸 수 있는 $10 크레딧을 드립니다. 초대 코드로 커플 한 쌍이 함께 예약하면 수수료 평생 무료 티어가 열립니다.</p>
+          <p class="faq-a" data-i18n="faq.a7">사전예약하면 출시 때 첫 현지 선물 주문에 쓸 수 있는 $10 크레딧을 드립니다. 정식 출시 후 첫 현지 선물 주문 시 사용 가능 · 출시일로부터 90일 유효 · 1인 1회입니다. 초대 코드로 커플 한 쌍이 함께 예약하면 수수료 평생 무료 티어가 열립니다.</p>
         </details>
         <details class="faq-item">
           <summary>
@@ -970,18 +999,21 @@ a{color:inherit}
       <div class="sec-head">
         <span class="eyebrow reveal" data-i18n="wait.eyebrow">사전예약</span>
         <h2 class="h2 reveal" data-i18n="wait.h2">가장 먼저<br>써 보실래요?</h2>
-        <p class="lead reveal" data-i18n="wait.lead">출시일에 가장 먼저 알려드리고, 첫 선물에 쓸 수 있는 $10 크레딧을 넣어드립니다. 결제는 없습니다.</p>
+        <p class="lead reveal" data-i18n="wait.lead">출시일에 가장 먼저 알려드리고, 첫 현지 선물 주문에 쓸 수 있는 $10 크레딧을 넣어드립니다. 결제는 없습니다.</p>
+        <p class="credit-note reveal" data-i18n="credit.note">정식 출시 후 첫 현지 선물 주문 시 사용 가능 · 출시일로부터 90일 유효 · 1인 1회</p>
       </div>
 
       <div class="wait-card reveal">
         <!-- FORM -->
-        <form id="wlForm" action="https://formsubmit.co/maryyou0223@gmail.com" method="POST" novalidate>
-          <!-- FormSubmit: 첫 제출 시 maryyou0223@gmail.com 으로 온 확인 메일의 Activate를 한 번 누르면 바로 전송됩니다. -->
+        <form id="wlForm" action="https://formsubmit.co/400a01c98f3b8d7c3210aee3d62aec30" method="POST" novalidate>
+          <!-- FormSubmit 해시 주소 사용: 첫 제출 시 확인 메일의 Activate를 한 번 누르면 바로 전송됩니다. -->
           <input type="hidden" name="_subject" value="WeBridge 사전예약 신청" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_honey" value="" />
           <input type="hidden" name="Feature" id="featInput" value="" />
+          <input type="hidden" name="Long distance" id="ldInput" value="" />
+          <input type="hidden" name="Monthly spend" id="spendInput" value="" />
           <input type="hidden" name="Language" id="langInput" value="" />
           <div class="f-block">
             <label class="f-label" for="email" data-i18n="form.emailLabel">이메일</label>
@@ -1012,6 +1044,46 @@ a{color:inherit}
           </div>
 
           <div class="f-block">
+            <span class="f-label" id="ldLabel" data-i18n="form.ldLabel">현재 파트너와 다른 나라에 살고 있나요?</span>
+            <div class="opts ld" role="group" aria-labelledby="ldLabel">
+              <button class="opt" type="button" data-ld="abroad" aria-pressed="false">
+                <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="t" data-i18n="opt.ld.abroad">다른 나라에서 장거리 중</span>
+              </button>
+              <button class="opt" type="button" data-ld="same" aria-pressed="false">
+                <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="t" data-i18n="opt.ld.same">같은 나라 거주</span>
+              </button>
+              <button class="opt" type="button" data-ld="soon" aria-pressed="false">
+                <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="t" data-i18n="opt.ld.soon">곧 장거리 예정</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="f-block">
+            <span class="f-label" id="spendLabel" data-i18n="form.spendLabel">한 달에 선물·송금에 평균 얼마나 쓰시나요?</span>
+            <div class="opts four" role="group" aria-labelledby="spendLabel">
+              <button class="opt" type="button" data-spend="under50" aria-pressed="false">
+                <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="t" data-i18n="opt.spend.under50">$50 미만</span>
+              </button>
+              <button class="opt" type="button" data-spend="50to150" aria-pressed="false">
+                <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="t" data-i18n="opt.spend.50to150">$50~$150</span>
+              </button>
+              <button class="opt" type="button" data-spend="150to300" aria-pressed="false">
+                <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="t" data-i18n="opt.spend.150to300">$150~$300</span>
+              </button>
+              <button class="opt" type="button" data-spend="over300" aria-pressed="false">
+                <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="t" data-i18n="opt.spend.over300">$300 이상</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="f-block">
             <span class="f-label" id="featLabel" data-i18n="form.featLabel">가장 먼저 쓰고 싶은 기능</span>
             <div class="opts" role="group" aria-labelledby="featLabel">
               <button class="opt" type="button" data-feat="gift" aria-pressed="true">
@@ -1020,11 +1092,11 @@ a{color:inherit}
               </button>
               <button class="opt" type="button" data-feat="wallet" aria-pressed="false">
                 <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span><span class="t" data-i18n="opt.wallet.t">커플 공동 지갑</span><span class="d" data-i18n="opt.wallet.d">데이트 비용을 함께, 0.3% 환전</span></span>
+                <span><span class="t" data-i18n="opt.wallet.t">공동 지갑·송금 (준비 중)</span><span class="d" data-i18n="opt.wallet.d">정식 라이선스 송금사 제휴 후 출시 목표</span></span>
               </button>
               <button class="opt" type="button" data-feat="ai" aria-pressed="false">
                 <span class="cap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span><span class="t" data-i18n="opt.ai.t">AI 감정 번역</span><span class="d" data-i18n="opt.ai.d">관계에 맞는 말투로 다시 쓰기</span></span>
+                <span><span class="t" data-i18n="opt.ai.t">AI 감정·맥락 번역</span><span class="d" data-i18n="opt.ai.d">관계와 맥락에 맞는 말투로 다시 쓰기</span></span>
               </button>
             </div>
           </div>
@@ -1033,13 +1105,23 @@ a{color:inherit}
             <label class="consent" for="consent">
               <input type="checkbox" id="consent" name="Privacy consent" value="yes" aria-describedby="consentErr" />
               <span class="cbox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="ct" data-i18n="form.consent">출시 알림과 사전예약 안내를 위해 이메일·연락처를 수집·이용하는 데 동의합니다. (언제든 철회 가능)</span>
+              <span class="ct" data-i18n="form.consent">사전예약 및 출시 안내·수요조사를 위해 이메일·연락처·거주국·장거리 여부·월 지출대·기대 기능을 수집·이용하는 데 동의합니다. (동의를 거부할 권리가 있으며, 언제든 철회 가능)</span>
             </label>
             <p class="err" id="consentErr" data-i18n="form.consentErr">개인정보 수집·이용에 동의해 주세요.</p>
+            <details class="privacy-box" open>
+              <summary data-i18n="form.privacySummary">개인정보 수집·이용 안내 보기</summary>
+              <ul>
+                <li data-i18n="form.privacyPurpose">수집 목적: 사전예약 접수, 출시 안내, 수요조사</li>
+                <li data-i18n="form.privacyItems">수집 항목: 이메일, 연락처, 거주국, 장거리 여부, 월 지출대, 기대 기능</li>
+                <li data-i18n="form.privacyRetention">보유 기간: 출시 안내 완료 후 또는 철회 요청 시 즉시 파기 (최대 1년)</li>
+                <li data-i18n="form.privacyRight">동의 거부 권리: 동의를 거부할 수 있으며, 이 경우 사전예약이 제한됩니다.</li>
+              </ul>
+              <p id="privacyThird" data-i18n="form.privacyThird" hidden>온라인 페이지의 사전예약 정보는 폼 전송 서비스(FormSubmit)를 통해 접수됩니다.</p>
+            </details>
           </div>
 
           <button class="btn submit" type="submit" id="submitBtn" data-i18n="form.submit">사전예약 완료하기</button>
-          <p class="privacy" data-i18n="form.privacy">이메일·연락처는 출시 알림에만 쓰고, 언제든 그만 받을 수 있어요.</p>
+          <p class="privacy" data-i18n="form.privacy">개인정보는 출시 안내와 수요조사에만 쓰고, 철회 요청 시 즉시 파기합니다.</p>
         </form>
 
         <!-- DONE -->
@@ -1073,7 +1155,7 @@ a{color:inherit}
 
           <div class="invite-box">
             <p data-i18n="done.inviteP">이 문장을 그대로 보내면 돼요.</p>
-            <textarea class="msg" id="inviteMsg" rows="3" readonly>WeBridge 사전예약 같이 해요. 국제커플 선물·송금 앱이고, 출시 때 $10 크레딧을 줘요. 제 초대 코드는 WB-8492예요.</textarea>
+            <textarea class="msg" id="inviteMsg" rows="3" readonly>WeBridge 사전예약 같이 해요. 국제커플 현지 선물 배송 앱이고, 출시 때 $10 크레딧을 줘요. 제 초대 코드는 WB-8492예요.</textarea>
             <div class="invite-actions">
               <button class="btn" type="button" id="copyInvite" data-i18n="done.inviteCopy">초대 문장 복사</button>
             </div>
@@ -1090,7 +1172,8 @@ a{color:inherit}
     <div class="wrap">
       <div>
         <b>WeBridge</b>
-        <p data-i18n="foot.p">사전예약은 출시 알림 신청이며 결제가 발생하지 않습니다. 표시된 금액과 환율은 예시로, 실제 서비스의 환율·수수료와 다를 수 있습니다. 초대 코드는 이 기기에 저장됩니다.</p>
+        <p data-i18n="foot.p">사전예약은 출시 알림 신청이며 결제가 발생하지 않습니다. 표시된 금액과 환율은 예시로, 실제 서비스의 환율·수수료와 다를 수 있습니다. 공동 지갑·송금은 향후 정식 라이선스 송금사 제휴를 통한 출시 목표 기능입니다. 초대 코드는 이 기기에 저장됩니다.</p>
+        <p class="op" data-i18n="foot.op">운영 주체 · WeBridge 팀</p>
       </div>
       <span class="cp">© 2026 WeBridge</span>
     </div>
@@ -1115,6 +1198,8 @@ a{color:inherit}
     contact: "wb.user.contact",
     myCountry: "wb.user.mycountry",
     partnerCountry: "wb.user.partnercountry",
+    longDistance: "wb.user.longdistance",
+    monthlySpend: "wb.user.monthlyspend",
     code: "wb.user.code",
     feature: "wb.user.feature",
     invites: "wb.user.invites"
@@ -1125,9 +1210,11 @@ a{color:inherit}
   var NF_LOCALE = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", es: "es-ES" };
 
   /* 외부 호스팅 빌드에서만 값이 채워진다. null이면 미니앱 저장 방식(localStorage)만 쓴다. */
-  var SUBMIT_ENDPOINT = "https://formsubmit.co/maryyou0223@gmail.com";
-  var SUBMIT_AJAX = "https://formsubmit.co/ajax/maryyou0223@gmail.com";
-  var FEATURE_KO = { gift: "현지 선물 배송", wallet: "커플 공동 지갑", ai: "AI 감정 번역" };
+  var SUBMIT_ENDPOINT = "https://formsubmit.co/400a01c98f3b8d7c3210aee3d62aec30";
+  var SUBMIT_AJAX = "https://formsubmit.co/ajax/400a01c98f3b8d7c3210aee3d62aec30";
+  var FEATURE_KO = { gift: "현지 선물 배송", wallet: "공동 지갑·송금 (준비 중)", ai: "AI 감정·맥락 번역" };
+  var LD_KO = { abroad: "다른 나라에서 장거리 중", same: "같은 나라 거주", soon: "곧 장거리 예정" };
+  var SPEND_KO = { under50: "$50 미만", "50to150": "$50~$150", "150to300": "$150~$300", over300: "$300 이상" };
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1143,13 +1230,14 @@ a{color:inherit}
   var I18N = {
  "ko": {
   "meta.title": "WeBridge · 사전예약",
-  "meta.desc": "국제커플을 위한 선물·송금 앱 WeBridge. 상대 나라 선물부터 송금까지, 자국 카드로 3초 만에. 사전예약하고 $10 크레딧을 받으세요.",
+  "meta.desc": "국제커플을 위한 현지 선물 배송·AI 감정 번역 앱 WeBridge. 상대 나라 현지 선물 배송부터 AI 감정·맥락 번역까지, 자국 카드로 3초 만에. 사전예약하고 $10 크레딧을 받으세요. ($10 크레딧은 정식 출시 후 첫 현지 선물 주문 시 사용 가능, 출시일로부터 90일 유효, 1인 1회)",
   "meta.ogTitle": "WeBridge · 국제커플 사전예약",
-  "meta.ogDesc": "국경이 사랑을 막지 못하게. 상대 나라 선물부터 송금까지, 자국 카드로 3초 만에.",
+  "meta.ogDesc": "국경이 사랑을 막지 못하게. 상대 나라 현지 선물 배송과 AI 감정·맥락 번역까지, 자국 카드로 3초 만에.",
   "brand.badge": "사전예약",
   "nav.aria": "섹션 이동",
   "nav.how": "소개",
   "nav.features": "기능",
+  "nav.team": "팀",
   "nav.faq": "FAQ",
   "nav.join": "사전예약",
   "lang.aria": "언어 선택",
@@ -1157,9 +1245,9 @@ a{color:inherit}
   "cta.headerShort": "사전예약",
   "cta.main": "사전예약하고 $10 크레딧 받기",
   "cta.ghost": "어떻게 보내는지 보기",
-  "hero.pill": "국제커플을 위한 선물·송금",
+  "hero.pill": "1단계 · 해외 현지 선물 배송 + AI 감정·맥락 번역",
   "hero.h1": "국경이 사랑을<br>막지 <em>못하게.</em>",
-  "hero.lead": "상대 나라 선물부터 송금까지, 자국 카드로 3초 만에.",
+  "hero.lead": "상대 나라 현지 선물 배송부터 AI 감정·맥락 번역까지, 자국 카드로 3초 만에.",
   "hero.desc": "한국 카드로 스웨덴 꽃집에 결제가 되지 않아 기념일을 미뤄 본 적 있다면, 이 앱이 필요합니다.",
   "hero.counter": "지금 사전예약 오픈 중이에요",
   "hv.fromCity": "서울",
@@ -1170,8 +1258,9 @@ a{color:inherit}
   "hv.quoteTitle": "파트너에게 도착한 알림",
   "hv.quoteText": "“오늘 저녁 7시, 생일 꽃다발이 문 앞에 놓였어요. 고마워.”",
   "stat.1b": "전 세계",
-  "stat.1s": "어느 나라 커플이든, 국경을 넘어 선물·송금",
-  "stat.2s": "커플 지갑 환전 수수료",
+  "stat.1s": "어느 나라 장거리 커플이든, 국경을 넘어 현지 선물 배송",
+  "stat.2b": "1단계",
+  "stat.2s": "해외 현지 선물 배송 + AI 감정·맥락 번역",
   "stat.3b": "3초",
   "stat.3s": "자국 카드로 결제 끝",
   "pain.eyebrow": "이런 날, 있었죠",
@@ -1179,11 +1268,11 @@ a{color:inherit}
   "pain.lead": "마음을 보내는 일에는 네 단계가 필요합니다. 선물 고르기, 말 번역하기, 결제하기, 도착 확인하기. 그중 하나만 막혀도 선물은 포기됩니다.",
   "pain.1h": "한국 카드로<br>스웨덴 꽃배달이 안 될 때",
   "pain.1p": "해외 쇼핑몰은 한국 카드를 거절하고, 동네 꽃집은 전화 주문만 받습니다. 결국 “다음에 꼭 보낼게”로 끝나요.",
-  "pain.2h": "커피 한 잔 보내려다<br>수수료 2만 원 낼 때",
-  "pain.2p": "3만 원을 보내자고 2만 원을 내면, 그건 선물이 아니라 수수료 영수증이 됩니다. 작은 마음일수록 더 아깝죠.",
+  "pain.2h": "주소도 메뉴도<br>현지 언어라 주문을 포기할 때",
+  "pain.2p": "현지 꽃집 사이트는 현지어로만 되어 있고, 배송지 주소와 메시지 카드도 낯선 언어입니다. 번역기를 돌려도 결제창 앞에서 또 막히죠.",
   "pain.3h": "기념일에 말 한마디<br>뉘앙스가 어긋날 때",
   "pain.3p": "번역기는 문장은 옮겨도 관계는 못 옮깁니다. 연인에게 쓴 “보고 싶어”가 어머님께도 같은 말투로 도착해요.",
-  "pain.note": "2025년 다문화 혼인은 2만 1,399건으로 전체 혼인의 8.9%였습니다. 국제커플은 이제 특별한 경우가 아닙니다. (국가데이터처)",
+  "pain.note": "서로 다른 나라에 살면 사랑은 가까워도 결제·언어·시간대가 매일 국경을 넘어야 합니다. WeBridge는 장거리 국제커플이 마주하는 그 세 가지 벽에서 시작했습니다.",
   "sim.eyebrow": "체험하기",
   "sim.h2": "보내 보면<br>바로 알 수 있어요",
   "sim.lead": "나라와 선물을 고르면 결제 금액, 아끼는 돈, 상대가 받는 모습이 그 자리에서 바뀝니다.",
@@ -1194,44 +1283,40 @@ a{color:inherit}
   "sim.giftAria": "선물 종류",
   "sim.resLabel": "내 카드로 결제하면",
   "sim.sub.gift": "선물값 {a} + 수수료 {f}",
-  "sim.sub.cash": "보낼 돈 {a} + 수수료 {f}",
   "sim.amount.gift": "선물값",
-  "sim.amount.cash": "보낼 돈",
   "sim.feeLabel": "WeBridge 수수료",
   "sim.tradLabel": "은행 송금이라면",
   "sim.saveLabel": "아끼는 금액",
   "sim.time": "결제 3초 · 은행 송금은 3~5영업일 걸려요",
   "sim.timeSame": "같은 나라 안에서도 자국 카드 한 장으로 결제됩니다",
-  "sim.note": "예시 환율은 1달러당 1,380원 · 10.5크로나 · 155엔으로 계산했어요. 은행 송금은 수수료 2만 원 상당에 환전 스프레드 3%를 가정했습니다. 실제 결제는 그날 환율로 정산됩니다.",
+  "sim.note": "예시 환율은 1달러당 1,380원 · 10.5크로나 · 155엔으로 계산했어요. 은행 송금은 수수료 2만 원 상당과 환전 비용 3%를 가정한 비교 예시입니다. 실제 결제는 그날 환율로 정산됩니다.",
   "sim.arrive.flower": "{city} 제휴 꽃집에서 오늘 안에 배송",
   "sim.arrive.cake": "{city} 제휴 베이커리에서 당일 배송·픽업",
   "sim.arrive.card": "{city} 로컬 기프트카드가 바로 도착",
   "sim.arrive.cardKR": "올리브영 e-기프트카드가 바로 도착",
-  "sim.arrive.cash": "커플 지갑으로 바로 입금 · 현지 통화로 사용",
   "country.KR": "한국",
   "country.SE": "스웨덴",
   "country.US": "미국",
   "country.JP": "일본",
   "gift.flower": "꽃다발",
   "gift.cake": "케이크",
-  "gift.cash": "현금 용돈",
   "feat.eyebrow": "핵심 기능",
-  "feat.h2": "선물이 도착하게<br>만드는 세 가지",
-  "feat.lead": "돈을 보내는 앱이 아니라, 마음이 상대 나라에 도착하는 앱입니다. 세 기능이 그 한 가지를 위해 붙어 있습니다.",
-  "feat.1h": "자국 카드로 결제,<br>현지에서 도착",
+  "feat.h2": "1단계 핵심 서비스<br>두 가지와 다음 단계",
+  "feat.lead": "돈을 보내는 앱이 아니라, 마음이 상대 나라에 도착하는 앱입니다. 1단계 핵심 서비스는 해외 현지 선물 배송과 AI 감정·맥락 번역입니다.",
+  "feat.1h": "해외 현지 선물 배송,<br>자국 카드로 결제",
   "feat.1p": "당신은 자국 카드로 결제하고, 상대 도시의 꽃집·베이커리는 현지 통화로 정산받습니다. 배송과 바우처 확인까지 WeBridge가 끝까지 봅니다.",
   "feat.1tag": "자국 카드 → 현지 배송·바우처",
-  "feat.2h": "커플 공동<br>데이트 월렛",
-  "feat.2p": "두 사람이 한 지갑에 데이트 비용을 함께 넣고 같이 씁니다. 환전은 0.3% 초저환율로, 은행 스프레드의 10분의 1입니다.",
-  "feat.2tag": "공동 지갑 · 0.3%",
-  "feat.3h": "AI 감정 번역 &amp;<br>기억 카드",
-  "feat.3p": "관계와 호칭을 알고 문장을 다시 씁니다. 연인에게는 다정하게, 어머님께는 공손하게. 받은 말은 엽서처럼 기억 카드에 남습니다.",
-  "feat.3tag": "관계를 아는 번역",
+  "feat.2h": "AI 감정·맥락 번역 &amp;<br>기억 카드",
+  "feat.2p": "관계와 호칭, 대화의 맥락을 알고 문장을 다시 씁니다. 연인에게는 다정하게, 어머님께는 공손하게. 받은 말은 엽서처럼 기억 카드에 남습니다.",
+  "feat.2tag": "관계와 맥락을 아는 번역",
+  "feat.3h": "공동 지갑·송금<br>(준비 중)",
+  "feat.3p": "정식 라이선스 송금사 제휴를 통해 출시를 목표로 준비 중인 기능입니다. 1단계에서는 제공하지 않습니다.",
+  "feat.3tag": "로드맵 · 라이선스 제휴 후 출시 목표",
   "trust.eyebrow": "신뢰와 안전",
   "trust.h2": "믿고 맡길 수 있게,<br>여섯 가지를 지킵니다",
   "trust.lead": "출시 전인 지금부터 지킬 원칙을 정해 둡니다. 돈이 오가는 앱일수록 무엇을 하지 않는지가 분명해야 합니다.",
   "trust.1h": "결제 전에 네 줄만 보여드립니다",
-  "trust.1p": "금액, 환율, 도착 예정 시각, 수수료. 숨은 스프레드나 나중에 붙는 비용은 받지 않습니다.",
+  "trust.1p": "금액, 환율, 도착 예정 시각, 수수료. 숨은 수수료나 나중에 붙는 비용은 받지 않습니다.",
   "trust.2h": "상대는 앱을 설치하지 않아도 됩니다",
   "trust.2p": "받는 사람은 앱 설치 없이 링크만 열면 선물을 받고 교환 코드를 확인할 수 있습니다.",
   "trust.3h": "카드 번호는 WeBridge가 보관하지 않습니다",
@@ -1241,27 +1326,32 @@ a{color:inherit}
   "trust.5h": "현지 파트너와 직접 계약합니다",
   "trust.5p": "국가마다 발행 파트너를 두 곳 이상 두고, 실제로 선물을 준비하는 곳이 어디인지 결제 화면에 밝힙니다.",
   "trust.6h": "허가를 확인한 뒤 문을 엽니다",
-  "trust.6p": "출시 전 외환거래와 전자금융 관련 법률 검토를 거치고, 필요한 허가를 확보한 뒤 서비스를 시작합니다.",
+  "trust.6p": "출시 전 관련 법률 검토와 필요한 허가 확인을 거칩니다. 공동 지갑·송금은 정식 라이선스 송금사 제휴를 통해서만 출시합니다.",
   "biz.eyebrow": "수익 구조",
   "biz.h2": "싸게 보내고,<br>오래 쓰게 하는 세 갈래",
   "biz.lead": "선물 한 번으로 끝나지 않도록 설계했습니다. 한 번 쓴 사람이 다음 기념일에도 돌아오는 구조입니다.",
   "biz.1amt": "10%<span>중개</span>",
   "biz.1h": "선물 중개 수수료",
-  "biz.1p": "자국 카드로 결제하고, 현지 사장님께는 현지 통화로 정산합니다. 해외 결제·배송·도착 확인까지 한 번에 맡기고, 환전 스프레드는 받지 않습니다.",
-  "biz.2amt": "0.3%<span>지갑</span>",
-  "biz.2h": "커플 지갑 환전 수수료",
-  "biz.2p": "두 사람이 함께 쓰는 공동 지갑의 환전 수수료입니다. 은행 스프레드의 10분의 1로, 자주 쓸수록 이득이 커집니다.",
+  "biz.1p": "자국 카드로 결제하고, 현지 꽃집·베이커리는 현지 통화로 정산받습니다. 해외 결제·배송·도착 확인까지 한 번에 맡기며, 결제 전에 수수료를 모두 보여드립니다.",
+  "biz.2amt": "향후<span>지갑·송금</span>",
+  "biz.2h": "공동 지갑·송금 수수료 (준비 중)",
+  "biz.2p": "정식 라이선스 송금사 제휴를 통해 출시를 목표로 준비 중입니다. 1단계에는 제공하지 않으며, 수수료는 제휴 조건이 확정되면 공개합니다.",
   "biz.3amt": "월 4,900원<span>구독</span>",
   "biz.3h": "커플 플러스 구독",
-  "biz.3p": "기억 카드 무제한 보관, AI 감정 번역 무제한, 기념일 자동 준비. 여기에 제휴 정산 리베이트와 기념일 큐레이션 수수료가 더해집니다.",
+  "biz.3p": "기억 카드 무제한 보관, AI 감정·맥락 번역 무제한, 기념일 자동 준비. 여기에 제휴 정산 리베이트와 기념일 큐레이션 수수료가 더해집니다.",
   "goal.1": "1차 목표 · 카드 발송 <b>300건</b>",
   "goal.2": "수신자 열람률 <b>60%</b>",
   "goal.3": "4주 내 재발송 <b>30%</b>",
+  "team.eyebrow": "운영 주체",
+  "team.h2": "장거리 연애의 벽을<br>직접 겪은 팀이 만듭니다",
+  "team.p": "WeBridge 팀은 실제 국제 장거리 연애를 하며 겪은 선물 결제·배송·소통의 벽을 해결하기 위해 시작했습니다. 1단계에서는 해외 현지 선물 배송과 AI 감정·맥락 번역에 집중하고, 공동 지갑·송금은 정식 라이선스 송금사 제휴를 통해 출시를 목표로 준비하고 있습니다.",
+  "team.opLabel": "운영 주체",
+  "team.opName": "WeBridge 팀",
   "faq.eyebrow": "자주 묻는 질문",
   "faq.h2": "궁금한 건<br>여기서 끝내요",
   "faq.lead": "사전예약 전에 가장 많이 나오는 질문만 모았습니다.",
   "faq.q1": "사전예약에 돈이 드나요?",
-  "faq.a1": "아니요. 사전예약은 출시 알림을 받는 것뿐이고 결제는 없습니다. 출시되면 첫 선물에 쓸 수 있는 $10 크레딧을 넣어드립니다.",
+  "faq.a1": "아니요. 사전예약은 출시 알림을 받는 것뿐이고 결제는 없습니다. 출시되면 첫 현지 선물 주문에 쓸 수 있는 $10 크레딧을 넣어드립니다. (정식 출시 후 첫 현지 선물 주문 시 사용 가능 · 출시일로부터 90일 유효 · 1인 1회)",
   "faq.q2": "언제 쓸 수 있나요?",
   "faq.a2": "2027년 하반기 첫 오픈을 목표로 하고 있어요. 사전예약하신 순서대로 초대를 보내드립니다.",
   "faq.q3": "어느 나라에서 쓸 수 있나요?",
@@ -1269,18 +1359,19 @@ a{color:inherit}
   "faq.q4": "상대방도 앱을 설치해야 하나요?",
   "faq.a4": "아니요. 받는 사람은 앱 설치 없이 링크만 열면 선물을 받고 교환 코드를 확인할 수 있어요.",
   "faq.q5": "수수료는 얼마인가요?",
-  "faq.a5": "선물은 중개 수수료 10%, 커플 공동 지갑 환전은 0.3%입니다. 커플 플러스 구독은 월 4,900원이고, 환전 스프레드는 따로 받지 않습니다.",
+  "faq.a5": "선물은 중개 수수료 10%, 커플 플러스 구독은 월 4,900원입니다. 공동 지갑·송금은 정식 라이선스 송금사 제휴를 통해 출시를 목표로 준비 중이며, 1단계에서는 제공하지 않습니다.",
   "faq.q6": "결제는 어떻게 하나요?",
   "faq.a6": "자국에서 발급받은 카드로 결제합니다. 카드 결제는 글로벌 결제 전문 업체가 처리하고, 현지 파트너는 현지 통화로 정산받아 꽃·케이크·기프트카드를 현지에서 준비합니다.",
   "faq.q7": "$10 크레딧과 무료 티어는 뭔가요?",
-  "faq.a7": "사전예약하면 출시 때 첫 선물에 쓸 수 있는 $10 크레딧을 드립니다. 초대 코드로 커플 한 쌍이 함께 예약하면 수수료 평생 무료 티어가 열립니다.",
+  "faq.a7": "사전예약하면 출시 때 첫 현지 선물 주문에 쓸 수 있는 $10 크레딧을 드립니다. 정식 출시 후 첫 현지 선물 주문 시 사용 가능 · 출시일로부터 90일 유효 · 1인 1회입니다. 초대 코드로 커플 한 쌍이 함께 예약하면 수수료 평생 무료 티어가 열립니다.",
   "faq.q8": "내 이메일은 어떻게 쓰이나요?",
   "faq.a8": "출시 알림에만 씁니다. 언제든 수신을 그만둘 수 있고, 초대 코드는 이 기기에만 저장됩니다.",
   "faq.q9": "환율은 언제 기준인가요?",
   "faq.a9": "실제 결제는 그날 환율로 정산하고, 결제 전에 금액·환율·수수료를 함께 보여드립니다. 위 시뮬레이터의 금액은 이해를 돕기 위한 예시입니다.",
   "wait.eyebrow": "사전예약",
   "wait.h2": "가장 먼저<br>써 보실래요?",
-  "wait.lead": "출시일에 가장 먼저 알려드리고, 첫 선물에 쓸 수 있는 $10 크레딧을 넣어드립니다. 결제는 없습니다.",
+  "wait.lead": "출시일에 가장 먼저 알려드리고, 첫 현지 선물 주문에 쓸 수 있는 $10 크레딧을 넣어드립니다. 결제는 없습니다.",
+  "credit.note": "정식 출시 후 첫 현지 선물 주문 시 사용 가능 · 출시일로부터 90일 유효 · 1인 1회",
   "form.emailLabel": "이메일",
   "form.emailErr": "올바른 이메일 주소를 입력해 주세요.",
   "form.contactLabel": "연락처 (선택)",
@@ -1289,19 +1380,34 @@ a{color:inherit}
   "form.myCountryPh": "예: 한국",
   "form.ptLabel": "파트너 나라",
   "form.partnerCountryPh": "예: 스웨덴",
+  "form.ldLabel": "현재 파트너와 다른 나라에 살고 있나요?",
+  "opt.ld.abroad": "다른 나라에서 장거리 중",
+  "opt.ld.same": "같은 나라 거주",
+  "opt.ld.soon": "곧 장거리 예정",
+  "form.spendLabel": "한 달에 선물·송금에 평균 얼마나 쓰시나요?",
+  "opt.spend.under50": "$50 미만",
+  "opt.spend.50to150": "$50~$150",
+  "opt.spend.150to300": "$150~$300",
+  "opt.spend.over300": "$300 이상",
   "form.featLabel": "가장 먼저 쓰고 싶은 기능",
   "opt.gift.t": "현지 선물 배송",
   "opt.gift.d": "꽃·케이크·기프트카드를 내 카드로",
-  "opt.wallet.t": "커플 공동 지갑",
-  "opt.wallet.d": "데이트 비용을 함께, 0.3% 환전",
-  "opt.ai.t": "AI 감정 번역",
-  "opt.ai.d": "관계에 맞는 말투로 다시 쓰기",
+  "opt.wallet.t": "공동 지갑·송금 (준비 중)",
+  "opt.wallet.d": "정식 라이선스 송금사 제휴 후 출시 목표",
+  "opt.ai.t": "AI 감정·맥락 번역",
+  "opt.ai.d": "관계와 맥락에 맞는 말투로 다시 쓰기",
   "form.submit": "사전예약 완료하기",
   "form.sending": "신청 중…",
   "form.save": "예약 정보 저장하기",
-  "form.consent": "출시 알림과 사전예약 안내를 위해 이메일·연락처를 수집·이용하는 데 동의합니다. (언제든 철회 가능)",
+  "form.consent": "사전예약 및 출시 안내·수요조사를 위해 이메일·연락처·거주국·장거리 여부·월 지출대·기대 기능을 수집·이용하는 데 동의합니다. (동의를 거부할 권리가 있으며, 언제든 철회 가능)",
   "form.consentErr": "개인정보 수집·이용에 동의해 주세요.",
-  "form.privacy": "이메일·연락처는 출시 알림에만 쓰고, 언제든 그만 받을 수 있어요.",
+  "form.privacySummary": "개인정보 수집·이용 안내 보기",
+  "form.privacyPurpose": "수집 목적: 사전예약 접수, 출시 안내, 수요조사",
+  "form.privacyItems": "수집 항목: 이메일, 연락처, 거주국, 장거리 여부, 월 지출대, 기대 기능",
+  "form.privacyRetention": "보유 기간: 출시 안내 완료 후 또는 철회 요청 시 즉시 파기 (최대 1년)",
+  "form.privacyRight": "동의 거부 권리: 동의를 거부할 수 있으며, 이 경우 사전예약이 제한됩니다.",
+  "form.privacyThird": "온라인 페이지의 사전예약 정보는 폼 전송 서비스(FormSubmit)를 통해 접수됩니다.",
+  "form.privacy": "개인정보는 출시 안내와 수요조사에만 쓰고, 철회 요청 시 즉시 파기합니다.",
   "done.h": "사전예약 완료",
   "done.code": "내 초대 코드",
   "done.copy": "복사",
@@ -1314,24 +1420,26 @@ a{color:inherit}
   "done.inviteCopy": "초대 문장 복사",
   "done.demo": "데모: 친구 1쌍 수락 처리",
   "done.edit": "예약 정보 수정",
-  "invite.msg": "WeBridge 사전예약 같이 해요. 국제커플 선물·송금 앱이고, 출시 때 $10 크레딧을 줘요. 제 초대 코드는 {code}예요.",
+  "invite.msg": "WeBridge 사전예약 같이 해요. 국제커플 현지 선물 배송 앱이고, 출시 때 $10 크레딧을 줘요. 제 초대 코드는 {code}예요.",
   "toast.updated": "예약 정보를 바꿨어요.",
   "toast.done": "사전예약 완료! $10 크레딧을 준비해 둘게요.",
   "toast.copied": "복사했어요. 붙여넣어 보세요.",
   "toast.copyFail": "자동 복사가 막혀 있어요. 선택된 내용을 길게 눌러 복사해 주세요.",
   "toast.tierAlready": "이미 무료 티어가 열려 있어요.",
   "toast.tierOk": "초대가 수락됐어요. 수수료 평생 무료 티어가 열렸습니다.",
-  "foot.p": "사전예약은 출시 알림 신청이며 결제가 발생하지 않습니다. 표시된 금액과 환율은 예시로, 실제 서비스의 환율·수수료와 다를 수 있습니다. 초대 코드는 이 기기에 저장됩니다."
+  "foot.p": "사전예약은 출시 알림 신청이며 결제가 발생하지 않습니다. 표시된 금액과 환율은 예시로, 실제 서비스의 환율·수수료와 다를 수 있습니다. 공동 지갑·송금은 향후 정식 라이선스 송금사 제휴를 통한 출시 목표 기능입니다. 초대 코드는 이 기기에 저장됩니다.",
+  "foot.op": "운영 주체 · WeBridge 팀"
  },
  "en": {
   "meta.title": "WeBridge · Join the waitlist",
-  "meta.desc": "Gifts and money for international couples. Send flowers, cakes and gift cards to your partner's country — paid with your own card in 3 seconds. Join the waitlist and get $10 in credit.",
+  "meta.desc": "Local gift delivery and AI tone translation for international couples — WeBridge. Send a gift in your partner's country and translate it with emotional and contextual nuance, paid with your own card in 3 seconds. Join the waitlist and get $10 in credit. ($10 credit applies to your first local gift order after launch, valid for 90 days from launch, one per person.)",
   "meta.ogTitle": "WeBridge · Early access for international couples",
-  "meta.ogDesc": "Borders shouldn't keep love apart. From gifts to transfers in your partner's country — paid with your own card in 3 seconds.",
+  "meta.ogDesc": "Borders shouldn't keep love apart. From local gift delivery to AI tone and context translation in your partner's country, paid with your own card in 3 seconds.",
   "brand.badge": "Waitlist",
   "nav.aria": "Sections",
   "nav.how": "How it works",
   "nav.features": "Features",
+  "nav.team": "Team",
   "nav.faq": "FAQ",
   "nav.join": "Join waitlist",
   "lang.aria": "Language",
@@ -1339,9 +1447,9 @@ a{color:inherit}
   "cta.headerShort": "Join",
   "cta.main": "Join and get $10 in credit",
   "cta.ghost": "See how it works",
-  "hero.pill": "Gifts & money for international couples",
+  "hero.pill": "Phase 1 · Overseas local gift delivery + AI tone & context translation",
   "hero.h1": "Love shouldn't stop<br>at <em>the border.</em>",
-  "hero.lead": "Send gifts and money to your partner's country — with your own card, in 3 seconds.",
+  "hero.lead": "From local gift delivery in your partner's country to AI tone and context translation — with your own card, in 3 seconds.",
   "hero.desc": "If you've ever put off an anniversary because your card wouldn't go through at a shop in your partner's country, this app is for you.",
   "hero.counter": "Early access waitlist is now open",
   "hv.fromCity": "Seoul",
@@ -1352,8 +1460,9 @@ a{color:inherit}
   "hv.quoteTitle": "The notification your partner gets",
   "hv.quoteText": "“A birthday bouquet was waiting at my door at 7 tonight. Thank you.”",
   "stat.1b": "Worldwide",
-  "stat.1s": "For couples in any country — gifts and money across borders",
-  "stat.2s": "Exchange fee on the shared wallet",
+  "stat.1s": "For long-distance couples anywhere — local gift delivery across borders",
+  "stat.2b": "Phase 1",
+  "stat.2s": "Overseas local gift delivery + AI tone & context translation",
   "stat.3b": "3 sec",
   "stat.3s": "Checkout with your own card",
   "pain.eyebrow": "We've all had these days",
@@ -1361,11 +1470,11 @@ a{color:inherit}
   "pain.lead": "Sending a little love takes four steps: pick the gift, translate the words, pay, and check it arrived. If any one of them fails, the gift doesn't happen.",
   "pain.1h": "When your card<br>won't pay a Swedish florist",
   "pain.1p": "Overseas shops decline Korean cards, and the local florist only takes phone orders. It ends with “I'll send it next time.”",
-  "pain.2h": "When the transfer fee<br>costs more than the gift",
-  "pain.2p": "Pay ₩20,000 to send ₩30,000 and you're not sending a gift — you're paying for a fee receipt. The smaller the gesture, the more it stings.",
+  "pain.2h": "When the site and menu<br>are only in a foreign language",
+  "pain.2p": "The local florist's site is in a language you don't read, and the delivery address and message card are unfamiliar too. Even with a translator, you hit another wall at checkout.",
   "pain.3h": "When a few words<br>land the wrong way",
   "pain.3p": "A translator moves the sentence but not the relationship. “I miss you,” written for your partner, arrives at their mother's in the same tone.",
-  "pain.note": "In 2025, 21,399 marriages in Korea were multicultural — 8.9% of all marriages. International couples are no longer the exception. (Statistics Korea)",
+  "pain.note": "When you live in different countries, love may be close, but payment, language and time zones cross a border every day. WeBridge started from those three walls faced by long-distance international couples.",
   "sim.eyebrow": "Try it",
   "sim.h2": "Pick a gift.<br>See it for yourself.",
   "sim.lead": "Choose countries and a gift, and the price, your savings and what your partner receives update on the spot.",
@@ -1376,74 +1485,75 @@ a{color:inherit}
   "sim.giftAria": "Gift type",
   "sim.resLabel": "You pay with your card",
   "sim.sub.gift": "Gift {a} + fee {f}",
-  "sim.sub.cash": "Amount {a} + fee {f}",
   "sim.amount.gift": "Gift price",
-  "sim.amount.cash": "Amount sent",
   "sim.feeLabel": "WeBridge fee",
   "sim.tradLabel": "With a bank transfer",
   "sim.saveLabel": "You save",
   "sim.time": "3-second checkout · a bank transfer takes 3–5 business days",
   "sim.timeSame": "Even within one country, one card is all it takes",
-  "sim.note": "Example rates: ₩1,380, 10.5 SEK and ¥155 per US dollar. Bank transfers assume a fee of about ₩20,000 plus a 3% exchange spread. Real payments settle at the day's rate.",
+  "sim.note": "Example rates: ₩1,380, 10.5 SEK and ¥155 per US dollar. The bank transfer comparison assumes a fee of about ₩20,000 plus a 3% exchange cost. Real payments settle at the day's rate.",
   "sim.arrive.flower": "Delivered today from a partner florist in {city}",
   "sim.arrive.cake": "Same-day delivery or pickup from a partner bakery in {city}",
   "sim.arrive.card": "A local gift card for {city} arrives instantly",
   "sim.arrive.cardKR": "An Olive Young e-gift card arrives instantly",
-  "sim.arrive.cash": "Deposited straight into your shared wallet, ready to spend in local currency",
   "country.KR": "Korea",
   "country.SE": "Sweden",
   "country.US": "United States",
   "country.JP": "Japan",
   "gift.flower": "Bouquet",
   "gift.cake": "Cake",
-  "gift.cash": "Cash gift",
   "feat.eyebrow": "Core features",
-  "feat.h2": "Three things that<br>get the gift there",
-  "feat.lead": "This isn't an app for moving money. It's an app for getting your heart to another country. All three features exist for that one job.",
-  "feat.1h": "Pay with your own card,<br>delivered locally",
+  "feat.h2": "Two core services<br>in Phase 1 — and what's next",
+  "feat.lead": "This isn't an app for moving money. It's an app for getting your heart to another country. Phase 1 focuses on overseas local gift delivery and AI tone and context translation.",
+  "feat.1h": "Overseas local gift delivery,<br>paid with your own card",
   "feat.1p": "You pay with your own card. The florist or bakery in your partner's city is paid in local currency. WeBridge handles delivery and voucher confirmation from start to finish.",
   "feat.1tag": "Home card → local delivery & vouchers",
-  "feat.2h": "A shared wallet<br>for the two of you",
-  "feat.2p": "Both of you top up one wallet for dates and spend from it together. Exchange costs just 0.3% — a tenth of a bank's spread.",
-  "feat.2tag": "Shared wallet · 0.3%",
-  "feat.3h": "AI tone translation &amp;<br>memory cards",
-  "feat.3p": "It knows the relationship and rewrites the sentence: warm for your partner, respectful for their mother. The words you receive are kept like postcards on a memory card.",
-  "feat.3tag": "Translation that knows the relationship",
+  "feat.2h": "AI tone &amp; context translation<br>and memory cards",
+  "feat.2p": "It knows the relationship, the names you use and the context, and rewrites the sentence: warm for your partner, respectful for their mother. The words you receive are kept like postcards on a memory card.",
+  "feat.2tag": "Translation that knows the relationship and context",
+  "feat.3h": "Shared wallet &amp; transfers<br>(coming later)",
+  "feat.3p": "This feature is planned for launch after partnering with a licensed remittance provider. It is not offered in Phase 1.",
+  "feat.3tag": "Roadmap · planned after licensed partnership",
   "trust.eyebrow": "Trust & safety",
   "trust.h2": "Six promises<br>you can hold us to",
   "trust.lead": "Before launch, we put the rules in writing. With money involved, what we don't do matters as much as what we do.",
   "trust.1h": "Four lines before you pay",
-  "trust.1p": "Amount, rate, arrival time and fee. No hidden spread, no charge that shows up later.",
+  "trust.1p": "Amount, rate, arrival time and fee. No hidden fees, no charge that shows up later.",
   "trust.2h": "Your partner needs no app",
   "trust.2p": "They open a link, receive the gift and see the redemption code — nothing to download.",
   "trust.3h": "We never store your card number",
   "trust.3p": "A global payment processor handles card payments. At the waitlist stage we don't collect payment details at all.",
   "trust.4h": "Joining is a promise, not a purchase",
-  "trust.4p": "Your email is only for launch updates and you can opt out anytime. Your invite code stay on this device.",
+  "trust.4p": "Your email is only for launch updates and you can opt out anytime. Your invite code stays on this device.",
   "trust.5h": "We contract local partners directly",
   "trust.5p": "At least two issuing partners per country — and the payment screen names exactly who prepares your gift.",
   "trust.6h": "We open only after clearing the rules",
-  "trust.6p": "Before launch we complete a legal review of foreign exchange and e-finance rules and secure the licenses we need.",
+  "trust.6p": "Before launch we complete the relevant legal review and confirm the permits we need. Shared wallet and transfers will launch only through a partnership with a licensed remittance provider.",
   "biz.eyebrow": "Business model",
   "biz.h2": "Three ways to send cheap<br>and keep people coming back",
   "biz.lead": "We built it so one gift isn't the end. People who try it once come back for the next anniversary.",
   "biz.1amt": "10%<span>brokerage</span>",
   "biz.1h": "Gift brokerage fee",
-  "biz.1p": "You pay with your home card; the local shop is settled in its own currency. Cross-border payment, delivery and confirmation are handled in one place — with no exchange spread.",
-  "biz.2amt": "0.3%<span>wallet</span>",
-  "biz.2h": "Couples' wallet exchange fee",
-  "biz.2p": "The exchange fee on the shared wallet you both spend from. A tenth of a bank's spread — the more you use it, the more you save.",
+  "biz.1p": "You pay with your home card; the local florist or bakery is settled in its own currency. Cross-border payment, delivery and confirmation are handled in one place, and every fee is shown before you pay.",
+  "biz.2amt": "Later<span>wallet · transfer</span>",
+  "biz.2h": "Shared wallet & transfer fee (planned)",
+  "biz.2p": "Planned for launch after partnering with a licensed remittance provider. Not offered in Phase 1; fees will be published once partnership terms are set.",
   "biz.3amt": "₩4,900/mo<span>subscription</span>",
   "biz.3h": "Couples Plus subscription",
-  "biz.3p": "Unlimited memory cards, unlimited AI tone translation and anniversaries prepared automatically. Partner settlement rebates and anniversary curation fees come on top.",
+  "biz.3p": "Unlimited memory cards, unlimited AI tone and context translation and anniversaries prepared automatically. Partner settlement rebates and anniversary curation fees come on top.",
   "goal.1": "First goal · <b>300</b> cards sent",
   "goal.2": "<b>60%</b> opened by recipients",
   "goal.3": "<b>30%</b> sent again within 4 weeks",
+  "team.eyebrow": "Who's behind it",
+  "team.h2": "Built by a team that has<br>lived the distance",
+  "team.p": "WeBridge began as a team trying to solve the walls we met in a real long-distance international relationship: paying for gifts, getting them delivered, and communicating across languages. Phase 1 focuses on local gift delivery abroad and AI tone and context translation. A shared wallet and transfers are being prepared for launch after partnering with a licensed remittance provider.",
+  "team.opLabel": "Operated by",
+  "team.opName": "WeBridge Team",
   "faq.eyebrow": "FAQ",
   "faq.h2": "Answers before<br>you join",
   "faq.lead": "The questions people ask most before signing up for the waitlist.",
   "faq.q1": "Does it cost anything to join the waitlist?",
-  "faq.a1": "No. Joining only signs you up for launch news — there's no payment. When we launch, you'll get $10 in credit to use on your first gift.",
+  "faq.a1": "No. Joining only signs you up for launch news — there's no payment. When we launch, you'll get $10 in credit to use on your first local gift order. (Applies to your first local gift order after launch · valid for 90 days from launch · one per person.)",
   "faq.q2": "When can I use it?",
   "faq.a2": "We're aiming for our first launch in the second half of 2027. Invitations go out in waitlist order.",
   "faq.q3": "Which countries are supported?",
@@ -1451,18 +1561,19 @@ a{color:inherit}
   "faq.q4": "Does my partner need to install the app?",
   "faq.a4": "No. Your partner just opens a link — no app needed — to receive the gift and see the redemption code.",
   "faq.q5": "What are the fees?",
-  "faq.a5": "A 10% brokerage fee on gifts, 0.3% to exchange into the shared couples' wallet, and ₩4,900 a month for Couples Plus. There's no separate exchange spread.",
+  "faq.a5": "A 10% brokerage fee on gifts, and ₩4,900 a month for Couples Plus. Shared wallet and transfers are planned for launch after partnering with a licensed remittance provider and are not offered in Phase 1.",
   "faq.q6": "How do I pay?",
   "faq.a6": "With a card issued in your own country. A global payment processor handles the charge, and the local partner is paid in local currency and prepares the flowers, cake or gift card where you're sending them.",
   "faq.q7": "How do the $10 credit and the free tier work?",
-  "faq.a7": "Everyone on the waitlist gets $10 in credit for their first gift at launch. When one couple joins with your invite code, a lifetime fee-free tier opens for you.",
+  "faq.a7": "Everyone on the waitlist gets $10 in credit for their first local gift order at launch — valid for the first local gift order after launch, for 90 days from launch, one per person. When one couple joins with your invite code, a lifetime fee-free tier opens for you.",
   "faq.q8": "What happens to my email?",
-  "faq.a8": "It's used only for launch updates, and you can opt out anytime. Your invite code are stored only on this device.",
+  "faq.a8": "It's used only for launch updates, and you can opt out anytime. Your invite code is stored only on this device.",
   "faq.q9": "Which exchange rate do you use?",
   "faq.a9": "Real payments settle at the day's rate, and we show you the amount, rate and fee before you pay. The amounts in the simulator above are examples to show how it works.",
   "wait.eyebrow": "Join the waitlist",
   "wait.h2": "Want to be<br>first in line?",
-  "wait.lead": "We'll let you know first on launch day and add $10 in credit for your first gift. No payment required.",
+  "wait.lead": "We'll let you know first on launch day and add $10 in credit for your first local gift order. No payment required.",
+  "credit.note": "For your first local gift order after launch · valid for 90 days from launch · one per person",
   "form.emailLabel": "Email",
   "form.emailErr": "Please enter a valid email address.",
   "form.contactLabel": "Contact (optional)",
@@ -1471,19 +1582,34 @@ a{color:inherit}
   "form.myCountryPh": "e.g. Korea",
   "form.ptLabel": "Partner's country",
   "form.partnerCountryPh": "e.g. Sweden",
+  "form.ldLabel": "Do you currently live in a different country from your partner?",
+  "opt.ld.abroad": "Long-distance, in different countries",
+  "opt.ld.same": "Same country",
+  "opt.ld.soon": "Long-distance soon",
+  "form.spendLabel": "On average, how much do you spend on gifts and transfers per month?",
+  "opt.spend.under50": "Under $50",
+  "opt.spend.50to150": "$50–$150",
+  "opt.spend.150to300": "$150–$300",
+  "opt.spend.over300": "$300 or more",
   "form.featLabel": "Feature I want first",
   "opt.gift.t": "Local gift delivery",
   "opt.gift.d": "Flowers, cakes and gift cards with my own card",
-  "opt.wallet.t": "Shared couples' wallet",
-  "opt.wallet.d": "Share date money, 0.3% exchange",
-  "opt.ai.t": "AI tone translation",
-  "opt.ai.d": "Rewritten in the right tone for your relationship",
+  "opt.wallet.t": "Shared wallet & transfers (planned)",
+  "opt.wallet.d": "Planned after a licensed remittance partnership",
+  "opt.ai.t": "AI tone & context translation",
+  "opt.ai.d": "Rewritten in the right tone for your relationship and context",
   "form.submit": "Join the waitlist",
   "form.sending": "Sending…",
   "form.save": "Save my details",
-  "form.consent": "I agree to the collection and use of my email and contact details for launch news and waitlist updates. (You can withdraw anytime.)",
+  "form.consent": "I agree to the collection and use of my email, contact details, country of residence, long-distance status, monthly spending range and desired features for the waitlist, launch updates and demand research. (I can refuse consent, and withdraw anytime.)",
   "form.consentErr": "Please agree to the collection and use of your details.",
-  "form.privacy": "Your email and contact details are used only for launch updates. You can opt out anytime.",
+  "form.privacySummary": "How we collect and use your information",
+  "form.privacyPurpose": "Purpose: waitlist signup, launch updates and demand research",
+  "form.privacyItems": "Items: email, contact details, country of residence, long-distance status, monthly spending range, desired features",
+  "form.privacyRetention": "Retention: deleted immediately after launch updates are complete or when you withdraw (up to 1 year)",
+  "form.privacyRight": "Right to refuse: you may refuse consent; in that case waitlist signup is limited.",
+  "form.privacyThird": "Waitlist details on the online page are received through the form delivery service FormSubmit.",
+  "form.privacy": "Your details are used only for launch updates and demand research and are deleted immediately when you ask to withdraw.",
   "done.h": "You're on the list",
   "done.code": "Your invite code",
   "done.copy": "Copy",
@@ -1496,24 +1622,26 @@ a{color:inherit}
   "done.inviteCopy": "Copy invite message",
   "done.demo": "Demo: simulate a friend accepting",
   "done.edit": "Edit my details",
-  "invite.msg": "Join me on the WeBridge waitlist — it's a gift and money app for international couples, and you get $10 in credit at launch. My invite code is {code}.",
+  "invite.msg": "Join me on the WeBridge waitlist — it's a local gift delivery app for international couples, and you get $10 in credit at launch. My invite code is {code}.",
   "toast.updated": "Your details have been updated.",
   "toast.done": "You're in! We'll have $10 in credit ready for you.",
   "toast.copied": "Copied. Paste it anywhere you like.",
   "toast.copyFail": "Auto-copy is blocked. Press and hold the selected text to copy it.",
   "toast.tierAlready": "Your fee-free tier is already unlocked.",
   "toast.tierOk": "Invite accepted. Your lifetime fee-free tier is unlocked.",
-  "foot.p": "Joining the waitlist signs you up for launch news and involves no payment. Amounts and exchange rates shown are examples and may differ from the live service. Your invite code are stored on this device."
+  "foot.p": "Joining the waitlist signs you up for launch news and involves no payment. Amounts and exchange rates shown are examples and may differ from the live service. Shared wallet and transfers are planned for launch after partnering with a licensed remittance provider. Your invite code is stored on this device.",
+  "foot.op": "Operated by · WeBridge Team"
  },
  "ja": {
   "meta.title": "WeBridge · 事前予約",
-  "meta.desc": "国際カップルのためのギフト・送金アプリ WeBridge。相手の国のギフトから送金まで、自分のカードで3秒で。事前予約して$10クレジットをもらおう。",
+  "meta.desc": "国際カップルのための現地ギフト配送・AI気持ち翻訳アプリ WeBridge。相手の国の現地ギフト配送からAIによる感情・文脈の翻訳まで、自分のカードで3秒で。事前予約して$10クレジットをもらおう。（$10クレジットは正式リリース後の初回現地ギフト注文で利用可能・リリース日から90日間有効・1人1回）",
   "meta.ogTitle": "WeBridge · 国際カップル事前予約",
-  "meta.ogDesc": "国境は、愛を止められない。相手の国のギフトから送金まで、自分のカードで3秒で。",
+  "meta.ogDesc": "国境は、愛を止められない。相手の国の現地ギフト配送とAIによる感情・文脈の翻訳まで、自分のカードで3秒で。",
   "brand.badge": "事前予約",
   "nav.aria": "セクションへ移動",
   "nav.how": "紹介",
   "nav.features": "機能",
+  "nav.team": "チーム",
   "nav.faq": "FAQ",
   "nav.join": "事前予約",
   "lang.aria": "言語を選択",
@@ -1521,9 +1649,9 @@ a{color:inherit}
   "cta.headerShort": "事前予約",
   "cta.main": "事前予約して$10クレジットをもらう",
   "cta.ghost": "送り方を見てみる",
-  "hero.pill": "国際カップルのためのギフト・送金",
+  "hero.pill": "第1ステージ・海外現地ギフト配送＋AI感情・文脈翻訳",
   "hero.h1": "国境は、愛を<br><em>止められない。</em>",
-  "hero.lead": "相手の国のギフトから送金まで、自分のカードで3秒で。",
+  "hero.lead": "相手の国の現地ギフト配送からAI感情・文脈翻訳まで、自分のカードで3秒で。",
   "hero.desc": "韓国のカードでスウェーデンの花屋に支払えず、記念日を先延ばしにしたことがあるなら、このアプリが必要です。",
   "hero.counter": "事前予約を受付中です",
   "hv.fromCity": "ソウル",
@@ -1534,8 +1662,9 @@ a{color:inherit}
   "hv.quoteTitle": "パートナーに届いた通知",
   "hv.quoteText": "「今夜7時、誕生日の花束がドアの前に届いたよ。ありがとう。」",
   "stat.1b": "世界中",
-  "stat.1s": "どこの国のカップルでも、国境を越えてギフトも送金も",
-  "stat.2s": "カップルウォレットの両替手数料",
+  "stat.1s": "どこの国の遠距離カップルでも、国境を越えて現地ギフトを配送",
+  "stat.2b": "第1ステージ",
+  "stat.2s": "海外現地ギフト配送＋AI感情・文脈翻訳",
   "stat.3b": "3秒",
   "stat.3s": "自分のカードで決済完了",
   "pain.eyebrow": "こんな日、ありませんか",
@@ -1543,11 +1672,11 @@ a{color:inherit}
   "pain.lead": "気持ちを届けるには4つのステップが必要です。ギフトを選ぶ、言葉を翻訳する、支払う、届いたか確認する。そのどれか一つでもつまずくと、ギフトはあきらめになってしまいます。",
   "pain.1h": "韓国のカードで<br>スウェーデンの花配達ができないとき",
   "pain.1p": "海外ショップは韓国のカードを拒否し、近所の花屋は電話注文しか受け付けません。結局「今度必ず送るね」で終わってしまいます。",
-  "pain.2h": "コーヒー1杯を送るのに<br>手数料2万ウォンを払うとき",
-  "pain.2p": "3万ウォンを送るために2万ウォンを払うなら、それはギフトではなく手数料の領収書です。小さな気持ちほど、もったいなく感じます。",
+  "pain.2h": "住所もメニューも<br>現地語だから注文をあきらめるとき",
+  "pain.2p": "現地の花屋のサイトは現地語だけで、お届け先の住所もメッセージカードも見慣れない言葉です。翻訳ツールを使っても、決済画面の前でもう一度つまずきます。",
   "pain.3h": "記念日のひと言が<br>ニュアンスを外すとき",
   "pain.3p": "翻訳機は文は訳せても、関係は訳せません。恋人に書いた「会いたい」が、お母さまにも同じ口調で届いてしまいます。",
-  "pain.note": "2025年の韓国の国際結婚は2万1,399件で、全婚姻の8.9%でした。国際カップルはもう特別なケースではありません。（韓国・国家データ処）",
+  "pain.note": "違う国に住んでいると、愛は近くても、支払い・言語・時差は毎日国境を越えなければなりません。WeBridgeは、遠距離国際カップルが直面するその3つの壁から始まりました。",
   "sim.eyebrow": "体験してみる",
   "sim.h2": "送ってみれば、<br>すぐにわかります",
   "sim.lead": "国とギフトを選ぶと、支払金額、節約できるお金、相手に届く様子がその場で変わります。",
@@ -1558,44 +1687,40 @@ a{color:inherit}
   "sim.giftAria": "ギフトの種類",
   "sim.resLabel": "自分のカードで支払うと",
   "sim.sub.gift": "ギフト代 {a} + 手数料 {f}",
-  "sim.sub.cash": "送る金額 {a} + 手数料 {f}",
   "sim.amount.gift": "ギフト代",
-  "sim.amount.cash": "送る金額",
   "sim.feeLabel": "WeBridge手数料",
   "sim.tradLabel": "銀行送金なら",
   "sim.saveLabel": "節約できる金額",
   "sim.time": "決済3秒・銀行送金は3〜5営業日かかります",
   "sim.timeSame": "同じ国の中でも、自分のカード1枚で決済できます",
-  "sim.note": "サンプル為替レートは1ドル＝1,380ウォン・10.5クローナ・155円で計算しています。銀行送金は手数料2万ウォン相当、両替スプレッド3%と仮定しました。実際の決済はその日のレートで精算されます。",
+  "sim.note": "サンプル為替レートは1ドル＝1,380ウォン・10.5クローナ・155円で計算しています。銀行送金は手数料2万ウォン相当と両替費用3%を仮定した比較例です。実際の決済はその日のレートで精算されます。",
   "sim.arrive.flower": "{city}の提携フローリストから今日中にお届け",
   "sim.arrive.cake": "{city}の提携ベーカリーから当日配送・受け取り",
   "sim.arrive.card": "{city}のローカル ギフトカードがすぐに届きます",
   "sim.arrive.cardKR": "オリーブヤングのeギフトカードがすぐに届きます",
-  "sim.arrive.cash": "カップルウォレットにすぐ入金・現地通貨で使えます",
   "country.KR": "韓国",
   "country.SE": "スウェーデン",
   "country.US": "アメリカ",
   "country.JP": "日本",
   "gift.flower": "ブーケ",
   "gift.cake": "ケーキ",
-  "gift.cash": "現金ギフト",
   "feat.eyebrow": "主な機能",
-  "feat.h2": "ギフトを届けるための<br>3つのこと",
-  "feat.lead": "お金を送るアプリではなく、想いが相手の国に届くアプリです。3つの機能は、その一つだけのためにあります。",
-  "feat.1h": "自分のカードで支払い、<br>現地で届く",
+  "feat.h2": "第1ステージの中心機能<br>2つと、次のステップ",
+  "feat.lead": "お金を送るアプリではなく、想いが相手の国に届くアプリです。第1ステージの中心は、海外現地ギフト配送とAI感情・文脈翻訳です。",
+  "feat.1h": "海外現地ギフト配送、<br>自分のカードで支払い",
   "feat.1p": "あなたは自分のカードで支払い、相手の街の花屋・ベーカリーは現地通貨で精算を受け取ります。配送とバウチャーの確認までWeBridgeが最後まで見届けます。",
   "feat.1tag": "自分のカード → 現地配送・バウチャー",
-  "feat.2h": "カップル共同<br>デートウォレット",
-  "feat.2p": "二人で一つのウォレットにデート代を出し合って一緒に使います。両替は0.3%の超低コストで、銀行スプレッドの10分の1です。",
-  "feat.2tag": "共同ウォレット・0.3%",
-  "feat.3h": "AI気持ち翻訳 &amp;<br>思い出カード",
-  "feat.3p": "関係と呼び方を理解して、文章を書き直します。恋人には優しく、お母さまには丁寧に。受け取った言葉はポストカードのように思い出カードに残ります。",
-  "feat.3tag": "関係を知る翻訳",
+  "feat.2h": "AI感情・文脈翻訳 &amp;<br>思い出カード",
+  "feat.2p": "関係と呼び方、会話の文脈を理解して、文章を書き直します。恋人には優しく、お母さまには丁寧に。受け取った言葉はポストカードのように思い出カードに残ります。",
+  "feat.2tag": "関係と文脈を知る翻訳",
+  "feat.3h": "共同ウォレット・送金<br>（準備中）",
+  "feat.3p": "正式なライセンスを持つ送金事業者との提携を通じてリリースを目指し準備中の機能です。第1ステージでは提供しません。",
+  "feat.3tag": "ロードマップ・ライセンス提携後にリリース予定",
   "trust.eyebrow": "信頼と安全",
   "trust.h2": "安心して預けてもらうために、<br>6つの約束を守ります",
   "trust.lead": "ローンチ前の今から守る原則を決めておきます。お金が行き来するアプリほど、何をしないかがはっきりしている必要があります。",
   "trust.1h": "支払い前に4行だけお見せします",
-  "trust.1p": "金額、為替レート、到着予定時刻、手数料。隠れたスプレッドや後から付く費用はいただきません。",
+  "trust.1p": "金額、為替レート、到着予定時刻、手数料。隠れた手数料や後から付く費用はいただきません。",
   "trust.2h": "相手はアプリをインストールしなくてOK",
   "trust.2p": "受け取る人はアプリなしでリンクを開くだけで、ギフトを受け取り交換コードを確認できます。",
   "trust.3h": "カード番号はWeBridgeが保管しません",
@@ -1605,27 +1730,32 @@ a{color:inherit}
   "trust.5h": "現地パートナーと直接契約します",
   "trust.5p": "国ごとに発行パートナーを2社以上置き、実際にギフトを準備するのがどこなのかを決済画面で明らかにします。",
   "trust.6h": "許可を確認してから扉を開きます",
-  "trust.6p": "ローンチ前に外国為替取引と電子金融に関する法律の検討を行い、必要な許認可を確保してからサービスを開始します。",
+  "trust.6p": "ローンチ前に関連法務の検討と必要な許認可の確認を行います。共同ウォレット・送金は、正式なライセンスを持つ送金事業者との提携を通じてのみリリースします。",
   "biz.eyebrow": "収益構造",
   "biz.h2": "安く送れて、<br>長く使われる3つの柱",
   "biz.lead": "ギフト1回で終わらないように設計しました。一度使った人が次の記念日にも戻ってくる仕組みです。",
   "biz.1amt": "10%<span>仲介</span>",
   "biz.1h": "ギフト仲介手数料",
-  "biz.1p": "自分のカードで支払い、現地の店には現地通貨で精算します。海外決済・配送・到着確認までまとめてお任せいただき、両替スプレッドは取りません。",
-  "biz.2amt": "0.3%<span>ウォレット</span>",
-  "biz.2h": "カップルウォレット両替手数料",
-  "biz.2p": "二人で一緒に使う共同ウォレットの両替手数料です。銀行スプレッドの10分の1で、使うほど得になります。",
+  "biz.1p": "自分のカードで支払い、現地の花屋・ベーカリーは現地通貨で精算を受け取ります。海外決済・配送・到着確認までまとめてお任せいただき、支払い前に手数料をすべてお見せします。",
+  "biz.2amt": "今後<span>ウォレット・送金</span>",
+  "biz.2h": "共同ウォレット・送金手数料（準備中）",
+  "biz.2p": "正式なライセンスを持つ送金事業者との提携を通じてリリースを目指し準備中です。第1ステージでは提供せず、手数料は提携条件が決まり次第公開します。",
   "biz.3amt": "月4,900ウォン<span>サブスク</span>",
   "biz.3h": "カップルプラス サブスク",
-  "biz.3p": "思い出カードの無制限保管、AI気持ち翻訳の無制限利用、記念日の自動準備。さらに提携先からの精算リベートと記念日キュレーション手数料が加わります。",
+  "biz.3p": "思い出カードの無制限保管、AI感情・文脈翻訳の無制限利用、記念日の自動準備。さらに提携先からの精算リベートと記念日キュレーション手数料が加わります。",
   "goal.1": "第1目標・カード送付 <b>300件</b>",
   "goal.2": "受信者の開封率 <b>60%</b>",
   "goal.3": "4週間以内の再送 <b>30%</b>",
+  "team.eyebrow": "運営主体",
+  "team.h2": "遠距離の壁を<br>自ら経験したチームが作ります",
+  "team.p": "WeBridgeチームは、実際の国際遠距離恋愛で経験したギフトの支払い・配送・コミュニケーションの壁を解決するために始まりました。第1ステージでは海外現地ギフト配送とAI感情・文脈翻訳に集中し、共同ウォレット・送金は正式なライセンスを持つ送金事業者との提携を通じてリリースを目指して準備しています。",
+  "team.opLabel": "運営主体",
+  "team.opName": "WeBridge チーム",
   "faq.eyebrow": "よくある質問",
   "faq.h2": "疑問は<br>ここで解決",
   "faq.lead": "事前予約前によく聞かれる質問だけを集めました。",
   "faq.q1": "事前予約にお金はかかりますか？",
-  "faq.a1": "いいえ。事前予約は発売通知を受け取るだけで、決済はありません。発売時には最初のギフトに使える$10クレジットを差し上げます。",
+  "faq.a1": "いいえ。事前予約は発売通知を受け取るだけで、決済はありません。発売時には初回の現地ギフト注文に使える$10クレジットを差し上げます。（正式リリース後の初回現地ギフト注文で利用可能・リリース日から90日間有効・1人1回）",
   "faq.q2": "いつ使えますか？",
   "faq.a2": "2027年下半期の正式オープンを目標にしています。事前予約の順にご招待をお送りします。",
   "faq.q3": "どの国で使えますか？",
@@ -1633,18 +1763,19 @@ a{color:inherit}
   "faq.q4": "相手もアプリをインストールする必要がありますか？",
   "faq.a4": "いいえ。受け取る人はアプリなしでリンクを開くだけで、ギフトを受け取り交換コードを確認できます。",
   "faq.q5": "手数料はいくらですか？",
-  "faq.a5": "ギフトは仲介手数料10%、カップル共同ウォレットの両替は0.3%です。カップルプラスは月4,900ウォンで、両替スプレッドは別途取りません。",
+  "faq.a5": "ギフトは仲介手数料10%、カップルプラスは月4,900ウォンです。共同ウォレット・送金は、正式なライセンスを持つ送金事業者との提携を通じてリリースを目指し準備中で、第1ステージでは提供しません。",
   "faq.q6": "支払いはどうやりますか？",
   "faq.a6": "自分の国で発行されたカードで支払います。カード決済はグローバル決済専門会社が処理し、現地パートナーは現地通貨で精算を受け取って、花・ケーキ・ギフトカードを現地で準備します。",
   "faq.q7": "$10クレジットと無料プランは何ですか？",
-  "faq.a7": "事前予約すると、発売時に最初のギフトに使える$10クレジットを差し上げます。招待コードでカップル1組が一緒に予約すると、手数料ずっと無料プランが開きます。",
+  "faq.a7": "事前予約すると、発売時に初回の現地ギフト注文に使える$10クレジットを差し上げます。正式リリース後の初回現地ギフト注文で利用可能・リリース日から90日間有効・1人1回です。招待コードでカップル1組が一緒に予約すると、手数料ずっと無料プランが開きます。",
   "faq.q8": "メールアドレスはどう使われますか？",
   "faq.a8": "発売通知にのみ使います。いつでも配信を停止でき、招待コードはこの端末にのみ保存されます。",
   "faq.q9": "為替レートはいつ基準ですか？",
   "faq.a9": "実際の決済はその日のレートで精算し、支払い前に金額・レート・手数料をまとめてお見せします。上のシミュレーターの金額はイメージのための例です。",
   "wait.eyebrow": "事前予約",
   "wait.h2": "一番先に<br>試してみませんか？",
-  "wait.lead": "発売日に真っ先にお知らせし、最初のギフトに使える$10クレジットを差し上げます。決済はありません。",
+  "wait.lead": "発売日に真っ先にお知らせし、初回の現地ギフト注文に使える$10クレジットを差し上げます。決済はありません。",
+  "credit.note": "正式リリース後の初回現地ギフト注文で利用可能・リリース日から90日間有効・1人1回",
   "form.emailLabel": "メールアドレス",
   "form.emailErr": "正しいメールアドレスを入力してください。",
   "form.contactLabel": "連絡先（任意）",
@@ -1653,19 +1784,34 @@ a{color:inherit}
   "form.myCountryPh": "例：韓国",
   "form.ptLabel": "パートナーの国",
   "form.partnerCountryPh": "例：スウェーデン",
+  "form.ldLabel": "現在、パートナーと違う国に住んでいますか？",
+  "opt.ld.abroad": "違う国で遠距離恋愛中",
+  "opt.ld.same": "同じ国に居住",
+  "opt.ld.soon": "もうすぐ遠距離予定",
+  "form.spendLabel": "1か月にギフト・送金に平均いくら使いますか？",
+  "opt.spend.under50": "$50未満",
+  "opt.spend.50to150": "$50〜$150",
+  "opt.spend.150to300": "$150〜$300",
+  "opt.spend.over300": "$300以上",
   "form.featLabel": "一番先に使いたい機能",
   "opt.gift.t": "現地ギフト配送",
   "opt.gift.d": "花・ケーキ・ギフトカードを自分のカードで",
-  "opt.wallet.t": "カップル共同ウォレット",
-  "opt.wallet.d": "デート代を一緒に、両替0.3%",
-  "opt.ai.t": "AI気持ち翻訳",
-  "opt.ai.d": "関係に合った言い方に書き直す",
+  "opt.wallet.t": "共同ウォレット・送金（準備中）",
+  "opt.wallet.d": "正式なライセンス送金事業者との提携後にリリース予定",
+  "opt.ai.t": "AI感情・文脈翻訳",
+  "opt.ai.d": "関係と文脈に合った言い方に書き直す",
   "form.submit": "事前予約を完了する",
   "form.sending": "送信中…",
   "form.save": "予約情報を保存する",
-  "form.consent": "発売通知および事前予約のご案内のために、メールアドレス・連絡先を収集・利用することに同意します。（いつでも撤回可能）",
+  "form.consent": "事前予約の受付、発売通知、需要調査のために、メールアドレス・連絡先・居住国・遠距離かどうか・月の支出帯・期待する機能を収集・利用することに同意します。（同意を拒否する権利があり、いつでも撤回可能）",
   "form.consentErr": "個人情報の収集・利用に同意してください。",
-  "form.privacy": "メールアドレス・連絡先は発売通知にのみ使用し、いつでも配信を停止できます。",
+  "form.privacySummary": "個人情報の収集・利用について",
+  "form.privacyPurpose": "収集目的：事前予約の受付、発売通知、需要調査",
+  "form.privacyItems": "収集項目：メールアドレス、連絡先、居住国、遠距離かどうか、月の支出帯、期待する機能",
+  "form.privacyRetention": "保有期間：発売通知の完了後、または撤回のご請求時に直ちに破棄（最長1年）",
+  "form.privacyRight": "同意を拒否する権利：同意を拒否できます。その場合、事前予約が制限されます。",
+  "form.privacyThird": "オンラインページでの事前予約情報は、フォーム送信サービス（FormSubmit）を通じて受け付けます。",
+  "form.privacy": "個人情報は発売通知と需要調査にのみ使用し、撤回のご請求時に直ちに破棄します。",
   "done.h": "事前予約完了",
   "done.code": "招待コード",
   "done.copy": "コピー",
@@ -1678,24 +1824,26 @@ a{color:inherit}
   "done.inviteCopy": "招待メッセージをコピー",
   "done.demo": "デモ：友達1組の承諾を処理",
   "done.edit": "予約情報を編集",
-  "invite.msg": "WeBridgeの事前予約、一緒にしませんか？国際カップルのためのギフト・送金アプリで、発売時に$10クレジットがもらえます。私の招待コードは{code}です。",
+  "invite.msg": "WeBridgeの事前予約、一緒にしませんか？国際カップルのための現地ギフト配送アプリで、発売時に$10クレジットがもらえます。私の招待コードは{code}です。",
   "toast.updated": "予約情報を変更しました。",
   "toast.done": "事前予約完了！$10クレジットを用意しておきますね。",
   "toast.copied": "コピーしました。貼り付けてみてください。",
   "toast.copyFail": "自動コピーがブロックされています。選択された内容を長押ししてコピーしてください。",
   "toast.tierAlready": "すでに無料プランが開いています。",
   "toast.tierOk": "招待が承諾されました。手数料ずっと無料プランが開きました。",
-  "foot.p": "事前予約は発売通知の申し込みであり、決済は発生しません。表示している金額と為替レートは例で、実際のサービスのレート・手数料とは異なる場合があります。招待コードはこの端末に保存されます。"
+  "foot.p": "事前予約は発売通知の申し込みであり、決済は発生しません。表示している金額と為替レートは例で、実際のサービスのレート・手数料とは異なる場合があります。共同ウォレット・送金は、正式なライセンスを持つ送金事業者との提携を通じたリリース予定機能です。招待コードはこの端末に保存されます。",
+  "foot.op": "運営主体・WeBridge チーム"
  },
  "zh": {
   "meta.title": "WeBridge · 预约",
-  "meta.desc": "专为跨国情侣打造的礼物与汇款应用 WeBridge。从给对方国家的礼物到汇款，用本国银行卡 3 秒完成。立即预约，领取 $10 抵用金。",
+  "meta.desc": "专为跨国情侣打造的当地礼物配送与 AI 情感翻译应用 WeBridge。从给对方国家的当地礼物配送到 AI 情感·语境翻译，用本国银行卡 3 秒完成。立即预约，领取 $10 抵用金。（$10 抵用金于正式上线后的首次当地礼物订单可用，自上线日起 90 天内有效，每人限用一次）",
   "meta.ogTitle": "WeBridge · 跨国情侣预约",
-  "meta.ogDesc": "国界挡不住爱。从给对方国家的礼物到汇款，用本国银行卡 3 秒完成。",
+  "meta.ogDesc": "国界挡不住爱。从给对方国家的当地礼物配送到 AI 情感·语境翻译，用本国银行卡 3 秒完成。",
   "brand.badge": "预约",
   "nav.aria": "页面导航",
   "nav.how": "介绍",
   "nav.features": "功能",
+  "nav.team": "团队",
   "nav.faq": "FAQ",
   "nav.join": "预约",
   "lang.aria": "选择语言",
@@ -1703,9 +1851,9 @@ a{color:inherit}
   "cta.headerShort": "预约",
   "cta.main": "预约并领取 $10 抵用金",
   "cta.ghost": "看看怎么送",
-  "hero.pill": "为跨国情侣送礼物与汇款",
+  "hero.pill": "第一阶段 · 海外当地礼物配送 + AI 情感·语境翻译",
   "hero.h1": "别让国界<br>挡住<em>爱。</em>",
-  "hero.lead": "从给对方国家的礼物到汇款，用本国银行卡 3 秒完成。",
+  "hero.lead": "从给对方国家的当地礼物配送到 AI 情感·语境翻译，用本国银行卡 3 秒完成。",
   "hero.desc": "如果你曾因为韩国银行卡在瑞典花店付不了款而推迟纪念日，那你需要这个应用。",
   "hero.counter": "现已开放抢先预约",
   "hv.fromCity": "首尔",
@@ -1716,8 +1864,9 @@ a{color:inherit}
   "hv.quoteTitle": "伴侣收到的通知",
   "hv.quoteText": "“今晚 7 点，生日花束已经放在门口了。谢谢你。”",
   "stat.1b": "全球",
-  "stat.1s": "无论哪国的情侣，都能跨越国境送礼物、汇款",
-  "stat.2s": "情侣钱包换汇手续费",
+  "stat.1s": "无论哪国的异地情侣，都能跨越国境送达当地礼物",
+  "stat.2b": "第一阶段",
+  "stat.2s": "海外当地礼物配送 + AI 情感·语境翻译",
   "stat.3b": "3 秒",
   "stat.3s": "用本国银行卡完成支付",
   "pain.eyebrow": "这样的日子，你一定经历过",
@@ -1725,11 +1874,11 @@ a{color:inherit}
   "pain.lead": "送出一份心意需要四个步骤：选礼物、翻译心里话、付款、确认送达。只要其中一步卡住，礼物就只能放弃。",
   "pain.1h": "韩国银行卡<br>付不了瑞典鲜花配送时",
   "pain.1p": "海外网店拒收韩国银行卡，街角花店只接电话订单。最后只能以“下次一定送你”收场。",
-  "pain.2h": "想送一杯咖啡<br>却要付 2 万韩元手续费时",
-  "pain.2p": "为了寄 3 万韩元要付 2 万韩元，那已经不是礼物，而是一张手续费收据。心意越小，越觉得可惜。",
+  "pain.2h": "地址和菜单<br>都是当地语言，只好放弃下单时",
+  "pain.2p": "当地花店的网站只有当地语言，收货地址和留言卡也是陌生的文字。就算用了翻译工具，到了付款页面前又会卡住。",
   "pain.3h": "纪念日的一句祝福<br>语气却不对时",
   "pain.3p": "翻译器能翻出句子，却翻不出关系。写给恋人的“想你”，会用同样的语气出现在对方妈妈那里。",
-  "pain.note": "2025 年韩国的跨国婚姻为 21,399 件，占全部婚姻的 8.9%。跨国情侣已不再是特例。（韩国国家数据处）",
+  "pain.note": "住在不同国家，爱虽然很近，付款、语言和时差却每天都要跨越国境。WeBridge 正是从异地跨国情侣面临的这三道墙开始。",
   "sim.eyebrow": "试一试",
   "sim.h2": "送一次，<br>马上就知道",
   "sim.lead": "选好国家和礼物，支付金额、省下的钱以及对方收到的样子都会当场变化。",
@@ -1740,44 +1889,40 @@ a{color:inherit}
   "sim.giftAria": "礼物类型",
   "sim.resLabel": "用我的银行卡支付",
   "sim.sub.gift": "礼物 {a} + 手续费 {f}",
-  "sim.sub.cash": "汇款金额 {a} + 手续费 {f}",
   "sim.amount.gift": "礼物价格",
-  "sim.amount.cash": "汇款金额",
   "sim.feeLabel": "WeBridge 手续费",
   "sim.tradLabel": "如果用银行汇款",
   "sim.saveLabel": "省下的金额",
   "sim.time": "支付 3 秒 · 银行汇款需要 3~5 个工作日",
   "sim.timeSame": "即使在同一个国家，一张本国银行卡也能完成支付",
-  "sim.note": "示例汇率按 1 美元 = 1,380 韩元 · 10.5 克朗 · 155 日元计算。银行汇款假设手续费约 2 万韩元、换汇点差 3%。实际支付按当天汇率结算。",
+  "sim.note": "示例汇率按 1 美元 = 1,380 韩元 · 10.5 克朗 · 155 日元计算。银行汇款比较假设手续费约 2 万韩元、换汇成本 3%。实际支付按当天汇率结算。",
   "sim.arrive.flower": "{city}合作花店今日内送达",
   "sim.arrive.cake": "{city}合作烘焙店当日配送·自提",
   "sim.arrive.card": "{city}当地礼品卡立即送达",
   "sim.arrive.cardKR": "Olive Young 电子礼品卡立即送达",
-  "sim.arrive.cash": "直接存入情侣钱包，可用当地货币消费",
   "country.KR": "韩国",
   "country.SE": "瑞典",
   "country.US": "美国",
   "country.JP": "日本",
   "gift.flower": "花束",
   "gift.cake": "蛋糕",
-  "gift.cash": "现金红包",
   "feat.eyebrow": "核心功能",
-  "feat.h2": "让礼物如期送达的<br>三件事",
-  "feat.lead": "这不是一个转钱的应用，而是一个让心意抵达对方国家的应用。三项功能都只为这一件事而存在。",
-  "feat.1h": "用本国银行卡支付，<br>在当地送达",
+  "feat.h2": "第一阶段的两项核心服务<br>与下一步",
+  "feat.lead": "这不是一个转钱的应用，而是一个让心意抵达对方国家的应用。第一阶段的核心服务是海外当地礼物配送和 AI 情感·语境翻译。",
+  "feat.1h": "海外当地礼物配送，<br>用本国银行卡支付",
   "feat.1p": "你用本国银行卡付款，对方城市的花店、烘焙店以当地货币结算。从配送到券码确认，WeBridge 全程跟进到底。",
   "feat.1tag": "本国银行卡 → 当地配送·券码",
-  "feat.2h": "情侣共同<br>约会钱包",
-  "feat.2p": "两个人往同一个钱包里存约会费用，一起花。换汇只需 0.3%，是银行点差的十分之一。",
-  "feat.2tag": "共同钱包 · 0.3%",
-  "feat.3h": "AI 情感翻译与<br>记忆卡片",
-  "feat.3p": "懂得关系与称呼，重新改写句子。对恋人温柔，对长辈恭敬。收到的每一句话，都会像明信片一样留在记忆卡片里。",
-  "feat.3tag": "懂关系的翻译",
+  "feat.2h": "AI 情感·语境翻译与<br>记忆卡片",
+  "feat.2p": "懂得关系、称呼和对话语境，重新改写句子。对恋人温柔，对长辈恭敬。收到的每一句话，都会像明信片一样留在记忆卡片里。",
+  "feat.2tag": "懂关系与语境的翻译",
+  "feat.3h": "共同钱包·汇款<br>（准备中）",
+  "feat.3p": "该功能正以与持有正式牌照的汇款服务商合作为目标准备上线，第一阶段暂不提供。",
+  "feat.3tag": "路线图 · 获得牌照合作后上线目标",
   "trust.eyebrow": "信任与安全",
   "trust.h2": "为了让你放心托付，<br>我们坚守六件事",
   "trust.lead": "在上线之前，我们就定好要遵守的原则。越是和钱打交道的应用，越要讲清楚自己不做什么。",
   "trust.1h": "付款前只给你看四行",
-  "trust.1p": "金额、汇率、预计到达时间、手续费。没有隐藏点差，也没有事后追加的费用。",
+  "trust.1p": "金额、汇率、预计到达时间、手续费。没有隐藏费用，也没有事后追加的费用。",
   "trust.2h": "对方不需要安装应用",
   "trust.2p": "收礼的人不用装应用，打开链接就能收到礼物并查看兑换码。",
   "trust.3h": "WeBridge 不保存银行卡号",
@@ -1787,27 +1932,32 @@ a{color:inherit}
   "trust.5h": "与当地伙伴直接签约",
   "trust.5p": "每个国家至少有两家发行伙伴，并在支付页面明确告知：真正准备礼物的是哪一家。",
   "trust.6h": "确认许可后才开门",
-  "trust.6p": "上线前会完成外汇交易和电子金融相关法律审查，取得所需许可后再开始服务。",
+  "trust.6p": "上线前会完成相关法律审查并确认所需许可。共同钱包·汇款只会通过与持有正式牌照的汇款服务商合作推出。",
   "biz.eyebrow": "盈利模式",
   "biz.h2": "送得便宜、<br>用得长久的三种收入",
   "biz.lead": "我们这样设计，是为了不让一次礼物成为终点。用过一次的人，下一个纪念日还会回来。",
   "biz.1amt": "10%<span>中介</span>",
   "biz.1h": "礼物中介手续费",
-  "biz.1p": "用本国银行卡支付，给当地店家以当地货币结算。跨境支付、配送、送达确认一次托付，不收换汇点差。",
-  "biz.2amt": "0.3%<span>钱包</span>",
-  "biz.2h": "情侣钱包换汇手续费",
-  "biz.2p": "两个人一起使用的共同钱包的换汇手续费。只有银行点差的十分之一，用得越多越划算。",
+  "biz.1p": "用本国银行卡支付，当地花店、烘焙店以当地货币结算。跨境支付、配送、送达确认一次托付，付款前会告知全部手续费。",
+  "biz.2amt": "后续<span>钱包·汇款</span>",
+  "biz.2h": "共同钱包·汇款手续费（准备中）",
+  "biz.2p": "正以与持有正式牌照的汇款服务商合作为目标准备上线。第一阶段不提供，手续费将在合作条件确定后公布。",
   "biz.3amt": "每月 4,900 韩元<span>订阅</span>",
   "biz.3h": "情侣 Plus 订阅",
-  "biz.3p": "记忆卡片无限保存、AI 情感翻译无限使用、纪念日自动准备。此外还有合作结算返点和纪念日精选策划费用。",
+  "biz.3p": "记忆卡片无限保存、AI 情感·语境翻译无限使用、纪念日自动准备。此外还有合作结算返点和纪念日精选策划费用。",
   "goal.1": "第一阶段目标 · 卡片寄出 <b>300 件</b>",
   "goal.2": "收件人查看率 <b>60%</b>",
   "goal.3": "4 周内再次寄出 <b>30%</b>",
+  "team.eyebrow": "运营主体",
+  "team.h2": "由亲身经历过<br>异地障碍的团队打造",
+  "team.p": "WeBridge 团队源于一段真实的国际异地恋，为了化解在礼物付款、配送和沟通中遇到的障碍而开始。第一阶段专注于海外当地礼物配送和 AI 情感·语境翻译；共同钱包·汇款正以与持有正式牌照的汇款服务商合作为目标准备上线。",
+  "team.opLabel": "运营主体",
+  "team.opName": "WeBridge 团队",
   "faq.eyebrow": "常见问题",
   "faq.h2": "想知道的，<br>都在这里",
   "faq.lead": "这里只收集了预约前最常问的问题。",
   "faq.q1": "预约要花钱吗？",
-  "faq.a1": "不用。预约只是接收上线通知，不会产生任何付款。上线时，我们会送上可用于首份礼物的 $10 抵用金。",
+  "faq.a1": "不用。预约只是接收上线通知，不会产生任何付款。上线时，我们会送上可用于首次当地礼物订单的 $10 抵用金。（正式上线后的首次当地礼物订单可用 · 自上线日起 90 天内有效 · 每人限用一次）",
   "faq.q2": "什么时候可以用？",
   "faq.a2": "目标于 2027 年下半年首次上线。我们将按预约顺序发送邀请。",
   "faq.q3": "在哪些国家可以使用？",
@@ -1815,18 +1965,19 @@ a{color:inherit}
   "faq.q4": "对方也要安装应用吗？",
   "faq.a4": "不用。收礼的人不用安装应用，打开链接就能收到礼物并查看兑换码。",
   "faq.q5": "手续费是多少？",
-  "faq.a5": "礼物收取 10% 中介手续费，情侣共同钱包换汇 0.3%。情侣 Plus 订阅每月 4,900 韩元，不另外收取换汇点差。",
+  "faq.a5": "礼物收取 10% 中介手续费，情侣 Plus 订阅每月 4,900 韩元。共同钱包·汇款正以与持有正式牌照的汇款服务商合作为目标准备上线，第一阶段暂不提供。",
   "faq.q6": "怎么付款？",
   "faq.a6": "使用在本国发行的银行卡付款。银行卡支付由全球支付专业机构处理，当地伙伴以当地货币结算，在当地准备鲜花、蛋糕或礼品卡。",
   "faq.q7": "$10 抵用金和免费等级是什么？",
-  "faq.a7": "预约后，上线时可以获得可用于首份礼物的 $10 抵用金。用你的邀请码让另一对情侣一起预约，就能开通终身免手续费等级。",
+  "faq.a7": "预约后，上线时可以获得可用于首次当地礼物订单的 $10 抵用金（正式上线后的首次当地礼物订单可用 · 自上线日起 90 天内有效 · 每人限用一次）。用你的邀请码让另一对情侣一起预约，就能开通终身免手续费等级。",
   "faq.q8": "我的邮箱会被怎么使用？",
   "faq.a8": "只用于上线通知。你可以随时退订，邀请码只保存在这台设备上。",
   "faq.q9": "汇率以什么时候为准？",
   "faq.a9": "实际支付按当天汇率结算，付款前会同时告诉你金额、汇率和手续费。上方模拟器中的金额仅为帮助理解的示例。",
   "wait.eyebrow": "预约",
   "wait.h2": "想第一个<br>试试看吗？",
-  "wait.lead": "上线当天我们会第一时间通知你，并送上可用于首份礼物的 $10 抵用金。无需付款。",
+  "wait.lead": "上线当天我们会第一时间通知你，并送上可用于首次当地礼物订单的 $10 抵用金。无需付款。",
+  "credit.note": "正式上线后的首次当地礼物订单可用 · 自上线日起 90 天内有效 · 每人限用一次",
   "form.emailLabel": "邮箱",
   "form.emailErr": "请输入正确的邮箱地址。",
   "form.contactLabel": "联系方式（选填）",
@@ -1835,19 +1986,34 @@ a{color:inherit}
   "form.myCountryPh": "例：韩国",
   "form.ptLabel": "伴侣的国家",
   "form.partnerCountryPh": "例：瑞典",
+  "form.ldLabel": "您目前和伴侣住在不同的国家吗？",
+  "opt.ld.abroad": "在不同国家异地恋中",
+  "opt.ld.same": "住在同一个国家",
+  "opt.ld.soon": "即将开始异地",
+  "form.spendLabel": "您每月在礼物·汇款上平均花费多少？",
+  "opt.spend.under50": "$50 以下",
+  "opt.spend.50to150": "$50~$150",
+  "opt.spend.150to300": "$150~$300",
+  "opt.spend.over300": "$300 以上",
   "form.featLabel": "最期待的功能",
   "opt.gift.t": "当地礼物配送",
   "opt.gift.d": "用本国银行卡买花、蛋糕、礼品卡",
-  "opt.wallet.t": "情侣共同钱包",
-  "opt.wallet.d": "共同负担约会开销，0.3% 换汇",
-  "opt.ai.t": "AI 情感翻译",
-  "opt.ai.d": "按关系改写合适的语气",
+  "opt.wallet.t": "共同钱包·汇款（准备中）",
+  "opt.wallet.d": "与持牌汇款服务商合作后上线目标",
+  "opt.ai.t": "AI 情感·语境翻译",
+  "opt.ai.d": "按关系和语境改写合适的语气",
   "form.submit": "完成预约",
   "form.sending": "提交中…",
   "form.save": "保存预约信息",
-  "form.consent": "我同意为发送上线通知和预约信息而收集、使用我的邮箱和联系方式。（可随时撤回）",
+  "form.consent": "我同意为预约登记、上线通知和需求调查而收集、使用我的邮箱、联系方式、居住国、是否异地、月支出区间和期待功能。（您有权拒绝同意，也可随时撤回）",
   "form.consentErr": "请同意收集和使用个人信息。",
-  "form.privacy": "邮箱和联系方式仅用于上线通知，可随时退订。",
+  "form.privacySummary": "查看个人信息收集·使用说明",
+  "form.privacyPurpose": "收集目的：预约登记、上线通知、需求调查",
+  "form.privacyItems": "收集项目：邮箱、联系方式、居住国、是否异地、月支出区间、期待功能",
+  "form.privacyRetention": "保存期限：上线通知完成后或收到撤回请求时立即销毁（最长 1 年）",
+  "form.privacyRight": "拒绝同意的权利：您可以拒绝同意；此时预约登记将受到限制。",
+  "form.privacyThird": "在线页面的预约信息通过表单发送服务（FormSubmit）接收。",
+  "form.privacy": "个人信息仅用于上线通知和需求调查，收到撤回请求时立即销毁。",
   "done.h": "预约成功",
   "done.code": "我的邀请码",
   "done.copy": "复制",
@@ -1860,24 +2026,26 @@ a{color:inherit}
   "done.inviteCopy": "复制邀请文案",
   "done.demo": "演示：模拟 1 对朋友接受邀请",
   "done.edit": "修改预约信息",
-  "invite.msg": "一起来预约 WeBridge 吧！这是为跨国情侣打造的礼物与汇款应用，上线时可以领取 $10 抵用金。我的邀请码是 {code}。",
+  "invite.msg": "一起来预约 WeBridge 吧！这是为跨国情侣打造的当地礼物配送应用，上线时可以领取 $10 抵用金。我的邀请码是 {code}。",
   "toast.updated": "预约信息已修改。",
   "toast.done": "预约成功！我们会为你准备好 $10 抵用金。",
   "toast.copied": "已复制，快粘贴试试吧。",
   "toast.copyFail": "自动复制被拦截了。请长按已选中的内容进行复制。",
   "toast.tierAlready": "免费等级已经开通了。",
   "toast.tierOk": "邀请已被接受，终身免手续费等级已开通。",
-  "foot.p": "预约是申请上线通知，不会产生任何付款。页面显示金额与汇率仅为示例，可能与实际服务的汇率、手续费不同。邀请码保存在这台设备上。"
+  "foot.p": "预约是申请上线通知，不会产生任何付款。页面显示金额与汇率仅为示例，可能与实际服务的汇率、手续费不同。共同钱包·汇款是未来通过持有正式牌照的汇款服务商合作推出的目标功能。邀请码保存在这台设备上。",
+  "foot.op": "运营主体 · WeBridge 团队"
  },
  "es": {
   "meta.title": "WeBridge · Lista de espera",
-  "meta.desc": "Regalos y dinero para parejas internacionales. Envía flores, tartas y tarjetas regalo al país de tu pareja y paga con tu propia tarjeta en 3 segundos. Apúntate y recibe $10 de crédito.",
+  "meta.desc": "Entrega local de regalos y traducción emocional con IA para parejas internacionales: WeBridge. Envía un regalo en el país de tu pareja y tradúcelo con contexto y emoción, pagando con tu propia tarjeta en 3 segundos. Apúntate y recibe $10 de crédito. ($10 de crédito válidos para tu primer pedido de regalo local tras el lanzamiento, 90 días desde el lanzamiento, un uso por persona.)",
   "meta.ogTitle": "WeBridge · Acceso anticipado para parejas internacionales",
-  "meta.ogDesc": "Las fronteras no deberían separar el amor. Del regalo a la transferencia en el país de tu pareja, con tu propia tarjeta en 3 segundos.",
+  "meta.ogDesc": "Las fronteras no deberían separar el amor. De la entrega local de regalos a la traducción emocional y de contexto con IA en el país de tu pareja, con tu propia tarjeta en 3 segundos.",
   "brand.badge": "Lista de espera",
   "nav.aria": "Secciones",
   "nav.how": "Cómo funciona",
   "nav.features": "Funciones",
+  "nav.team": "Equipo",
   "nav.faq": "FAQ",
   "nav.join": "Apuntarme",
   "lang.aria": "Idioma",
@@ -1885,9 +2053,9 @@ a{color:inherit}
   "cta.headerShort": "Apuntarme",
   "cta.main": "Apúntate y recibe $10 de crédito",
   "cta.ghost": "Ver cómo funciona",
-  "hero.pill": "Regalos y dinero para parejas internacionales",
+  "hero.pill": "Fase 1 · Entrega local de regalos en el extranjero + traducción emocional y de contexto con IA",
   "hero.h1": "Que la frontera no<br>detenga <em>el amor.</em>",
-  "hero.lead": "Del regalo a la transferencia en el país de tu pareja: con tu propia tarjeta, en 3 segundos.",
+  "hero.lead": "De la entrega local de regalos en el país de tu pareja a la traducción emocional y de contexto con IA: con tu propia tarjeta, en 3 segundos.",
   "hero.desc": "Si alguna vez pospusiste un aniversario porque tu tarjeta no funcionaba en una floristería del país de tu pareja, esta app es para ti.",
   "hero.counter": "Lista de espera abierta",
   "hv.fromCity": "Seúl",
@@ -1898,8 +2066,9 @@ a{color:inherit}
   "hv.quoteTitle": "La notificación que recibe tu pareja",
   "hv.quoteText": "«Esta noche a las 7 llegó un ramo de cumpleaños a mi puerta. Gracias.»",
   "stat.1b": "Todo el mundo",
-  "stat.1s": "Para parejas de cualquier país: regalos y dinero sin fronteras",
-  "stat.2s": "Comisión de cambio del monedero compartido",
+  "stat.1s": "Para parejas a distancia de cualquier país: entrega local de regalos sin fronteras",
+  "stat.2b": "Fase 1",
+  "stat.2s": "Entrega local de regalos en el extranjero + traducción emocional y de contexto con IA",
   "stat.3b": "3 s",
   "stat.3s": "Pago con tu propia tarjeta",
   "pain.eyebrow": "Hay días así",
@@ -1907,11 +2076,11 @@ a{color:inherit}
   "pain.lead": "Enviar un poquito de amor requiere cuatro pasos: elegir el regalo, traducir las palabras, pagar y comprobar que llegó. Si falla uno solo, el regalo se queda sin hacer.",
   "pain.1h": "Cuando tu tarjeta no paga<br>una floristería en Suecia",
   "pain.1p": "Las tiendas extranjeras rechazan las tarjetas coreanas y la floristería del barrio solo acepta pedidos por teléfono. Al final todo acaba en un «te lo mando la próxima vez».",
-  "pain.2h": "Cuando la comisión<br>cuesta más que el regalo",
-  "pain.2p": "Pagar 20.000 wones para enviar 30.000 no es hacer un regalo: es pagar el recibo de una comisión. Cuanto más pequeño el detalle, más duele.",
+  "pain.2h": "Cuando la web y el menú<br>solo están en otro idioma",
+  "pain.2p": "La web de la floristería local está solo en su idioma, y la dirección de entrega y la tarjeta también son palabras desconocidas. Aunque uses un traductor, vuelves a chocar en la pantalla de pago.",
   "pain.3h": "Cuando unas palabras<br>suenan mal por el tono",
   "pain.3p": "Un traductor cambia la frase, pero no la relación. El «te echo de menos» escrito para tu pareja llega con el mismo tono a su madre.",
-  "pain.note": "En 2025, en Corea hubo 21.399 matrimonios multiculturales, el 8,9 % de todos los matrimonios. Las parejas internacionales ya no son la excepción. (Instituto Nacional de Datos de Corea)",
+  "pain.note": "Cuando vivís en países distintos, el amor está cerca, pero el pago, el idioma y la zona horaria cruzan una frontera cada día. WeBridge nació de esas tres barreras que viven las parejas internacionales a distancia.",
   "sim.eyebrow": "Pruébalo",
   "sim.h2": "Envíalo<br>y lo verás",
   "sim.lead": "Elige países y un regalo, y el precio, lo que ahorras y lo que recibe tu pareja cambian al momento.",
@@ -1922,44 +2091,40 @@ a{color:inherit}
   "sim.giftAria": "Tipo de regalo",
   "sim.resLabel": "Pagas con tu tarjeta",
   "sim.sub.gift": "Regalo {a} + comisión {f}",
-  "sim.sub.cash": "Importe {a} + comisión {f}",
   "sim.amount.gift": "Precio del regalo",
-  "sim.amount.cash": "Importe enviado",
   "sim.feeLabel": "Comisión de WeBridge",
   "sim.tradLabel": "Con transferencia bancaria",
   "sim.saveLabel": "Te ahorras",
   "sim.time": "Pago en 3 segundos · una transferencia tarda de 3 a 5 días hábiles",
   "sim.timeSame": "Incluso dentro del mismo país, basta con una tarjeta",
-  "sim.note": "Tipos de cambio de ejemplo: 1.380 ₩, 10,5 coronas y 155 ¥ por dólar. En la transferencia bancaria suponemos una comisión de unos 20.000 ₩ y un margen de cambio del 3 %. Los pagos reales se liquidan al tipo del día.",
+  "sim.note": "Tipos de cambio de ejemplo: 1.380 ₩, 10,5 coronas y 155 ¥ por dólar. La comparación con transferencia bancaria supone una comisión de unos 20.000 ₩ y un 3 % de coste de cambio. Los pagos reales se liquidan al tipo del día.",
   "sim.arrive.flower": "Entrega hoy mismo desde una floristería asociada en {city}",
   "sim.arrive.cake": "Entrega o recogida el mismo día en una pastelería asociada de {city}",
   "sim.arrive.card": "Una tarjeta regalo local de {city} llega al instante",
   "sim.arrive.cardKR": "Una tarjeta regalo electrónica de Olive Young llega al instante",
-  "sim.arrive.cash": "Se deposita al instante en vuestro monedero compartido, listo para usar en moneda local",
   "country.KR": "Corea",
   "country.SE": "Suecia",
   "country.US": "Estados Unidos",
   "country.JP": "Japón",
   "gift.flower": "Ramo de flores",
   "gift.cake": "Tarta",
-  "gift.cash": "Dinero en efectivo",
   "feat.eyebrow": "Funciones principales",
-  "feat.h2": "Tres cosas que hacen<br>que el regalo llegue",
-  "feat.lead": "No es una app para mover dinero, sino para que tu cariño llegue a otro país. Las tres funciones existen para eso.",
-  "feat.1h": "Pagas con tu tarjeta,<br>se entrega en destino",
+  "feat.h2": "Dos servicios clave<br>en la Fase 1 y lo que viene",
+  "feat.lead": "No es una app para mover dinero, sino para que tu cariño llegue a otro país. En la Fase 1 nos centramos en la entrega local de regalos en el extranjero y la traducción emocional y de contexto con IA.",
+  "feat.1h": "Entrega local de regalos en el extranjero,<br>pagada con tu tarjeta",
   "feat.1p": "Tú pagas con tu propia tarjeta y la floristería o pastelería de la ciudad de tu pareja cobra en su moneda local. WeBridge se encarga de la entrega y de confirmar el vale de principio a fin.",
   "feat.1tag": "Tarjeta local → entrega y vales en destino",
-  "feat.2h": "Monedero compartido<br>para la pareja",
-  "feat.2p": "Los dos ponéis dinero para las citas en un mismo monedero y lo gastáis juntos. El cambio cuesta solo un 0,3 %, una décima parte del margen de un banco.",
-  "feat.2tag": "Monedero común · 0,3 %",
-  "feat.3h": "Traducción emocional con IA<br>y tarjetas de recuerdos",
-  "feat.3p": "Conoce la relación y el trato, y reescribe la frase: cariñosa para tu pareja, respetuosa para su madre. Lo que recibes se guarda como postales en una tarjeta de recuerdos.",
-  "feat.3tag": "Traducción que entiende la relación",
+  "feat.2h": "Traducción emocional y de contexto con IA<br>y tarjetas de recuerdos",
+  "feat.2p": "Conoce la relación, el trato y el contexto de la conversación, y reescribe la frase: cariñosa para tu pareja, respetuosa para su madre. Lo que recibes se guarda como postales en una tarjeta de recuerdos.",
+  "feat.2tag": "Traducción que entiende la relación y el contexto",
+  "feat.3h": "Monedero compartido y<br>transferencias (próximamente)",
+  "feat.3p": "Es una función que preparamos para lanzar mediante una alianza con un proveedor de remesas con licencia oficial. No está disponible en la Fase 1.",
+  "feat.3tag": "Hoja de ruta · lanzamiento tras alianza con licencia",
   "trust.eyebrow": "Confianza y seguridad",
   "trust.h2": "Seis promesas<br>que puedes exigirnos",
   "trust.lead": "Antes de lanzar, dejamos por escrito las reglas. Cuanto más dinero hay en juego, más claro debe estar lo que no hacemos.",
   "trust.1h": "Cuatro líneas antes de pagar",
-  "trust.1p": "Importe, tipo de cambio, hora de llegada y comisión. Sin márgenes ocultos ni cargos que aparecen después.",
+  "trust.1p": "Importe, tipo de cambio, hora de llegada y comisión. Sin comisiones ocultas ni cargos que aparecen después.",
   "trust.2h": "Tu pareja no necesita instalar la app",
   "trust.2p": "Abre un enlace, recibe el regalo y ve el código de canje. No hay nada que descargar.",
   "trust.3h": "Nunca guardamos el número de tu tarjeta",
@@ -1969,27 +2134,32 @@ a{color:inherit}
   "trust.5h": "Contratamos directamente a socios locales",
   "trust.5p": "Al menos dos socios emisores por país, y la pantalla de pago dice exactamente quién prepara tu regalo.",
   "trust.6h": "Abrimos solo tras revisar los permisos",
-  "trust.6p": "Antes de lanzar hacemos una revisión legal de las normas de cambio exterior y de finanzas electrónicas y obtenemos los permisos necesarios.",
+  "trust.6p": "Antes de lanzar hacemos la revisión legal correspondiente y confirmamos los permisos necesarios. El monedero compartido y las transferencias solo se lanzarán mediante una alianza con un proveedor de remesas con licencia.",
   "biz.eyebrow": "Modelo de negocio",
   "biz.h2": "Tres vías para enviar barato<br>y retener a la gente",
   "biz.lead": "Lo diseñamos para que un regalo no sea el final. Quien lo prueba una vez vuelve para el siguiente aniversario.",
   "biz.1amt": "10 %<span>intermediación</span>",
   "biz.1h": "Comisión de intermediación de regalos",
-  "biz.1p": "Pagas con la tarjeta de tu país y la tienda local cobra en su moneda. Nos encargamos del pago internacional, la entrega y la confirmación en un solo lugar, sin margen de cambio.",
-  "biz.2amt": "0,3 %<span>monedero</span>",
-  "biz.2h": "Comisión de cambio del monedero de pareja",
-  "biz.2p": "Es la comisión de cambio del monedero compartido que usáis los dos. Una décima parte del margen de un banco: cuanto más lo usas, más ahorras.",
+  "biz.1p": "Pagas con la tarjeta de tu país y la floristería o pastelería local cobra en su moneda. Nos encargamos del pago internacional, la entrega y la confirmación en un solo lugar, y mostramos todas las comisiones antes de pagar.",
+  "biz.2amt": "Futuro<span>monedero · envío</span>",
+  "biz.2h": "Comisión del monedero compartido y transferencias (en preparación)",
+  "biz.2p": "Funcionalidad en preparación para lanzar mediante una alianza con un proveedor de remesas con licencia oficial. No se ofrece en la Fase 1; las comisiones se publicarán cuando se fijen las condiciones de la alianza.",
   "biz.3amt": "4.900 ₩/mes<span>suscripción</span>",
   "biz.3h": "Suscripción Pareja Plus",
-  "biz.3p": "Tarjetas de recuerdos ilimitadas, traducción emocional con IA ilimitada y aniversarios preparados de forma automática. Además, comisiones por liquidación con socios y por curación de aniversarios.",
+  "biz.3p": "Tarjetas de recuerdos ilimitadas, traducción emocional y de contexto con IA ilimitada y aniversarios preparados de forma automática. Además, comisiones por liquidación con socios y por curación de aniversarios.",
   "goal.1": "Primer objetivo · <b>300</b> tarjetas enviadas",
   "goal.2": "<b>60 %</b> abiertas por quien las recibe",
   "goal.3": "<b>30 %</b> reenviadas en 4 semanas",
+  "team.eyebrow": "Quién está detrás",
+  "team.h2": "Lo construye un equipo que<br>ha vivido la distancia",
+  "team.p": "WeBridge nació como un equipo que quiso resolver las barreras que vivió en una relación internacional a distancia real: pagar regalos, conseguir que llegaran y comunicarse entre idiomas. En la Fase 1 nos centramos en la entrega local de regalos en el extranjero y en la traducción emocional y de contexto con IA. El monedero compartido y las transferencias se preparan para lanzarse mediante una alianza con un proveedor de remesas con licencia.",
+  "team.opLabel": "Operado por",
+  "team.opName": "Equipo WeBridge",
   "faq.eyebrow": "Preguntas frecuentes",
   "faq.h2": "Tus dudas,<br>resueltas aquí",
   "faq.lead": "Solo las preguntas que más nos hacen antes de apuntarse.",
   "faq.q1": "¿Cuesta algo apuntarse a la lista?",
-  "faq.a1": "No. Apuntarte solo te suscribe a los avisos de lanzamiento, sin ningún pago. Al lanzar, recibirás $10 de crédito para tu primer regalo.",
+  "faq.a1": "No. Apuntarte solo te suscribe a los avisos de lanzamiento, sin ningún pago. Al lanzar, recibirás $10 de crédito para tu primer pedido de regalo local. (Válido para tu primer pedido de regalo local tras el lanzamiento · 90 días desde el lanzamiento · un uso por persona.)",
   "faq.q2": "¿Cuándo podré usarlo?",
   "faq.a2": "Nuestro objetivo es abrir por primera vez en la segunda mitad de 2027. Las invitaciones se envían por orden de reserva.",
   "faq.q3": "¿En qué países está disponible?",
@@ -1997,18 +2167,19 @@ a{color:inherit}
   "faq.q4": "¿Mi pareja tiene que instalar la app?",
   "faq.a4": "No. Solo tiene que abrir un enlace, sin instalar nada, para recibir el regalo y ver el código de canje.",
   "faq.q5": "¿Cuánto cuestan las comisiones?",
-  "faq.a5": "Un 10 % de intermediación en regalos, un 0,3 % para cambiar al monedero común de la pareja y 4.900 ₩ al mes por Pareja Plus. No hay margen de cambio aparte.",
+  "faq.a5": "Un 10 % de intermediación en regalos y 4.900 ₩ al mes por Pareja Plus. El monedero compartido y las transferencias están en preparación para lanzarse mediante una alianza con un proveedor de remesas con licencia y no se ofrecen en la Fase 1.",
   "faq.q6": "¿Cómo pago?",
   "faq.a6": "Con una tarjeta emitida en tu propio país. Una pasarela de pago global procesa el cargo y el socio local cobra en su moneda y prepara las flores, la tarta o la tarjeta regalo allí donde envías.",
   "faq.q7": "¿Cómo funcionan los $10 de crédito y el nivel gratuito?",
-  "faq.a7": "Todo el que se apunta a la lista recibe $10 de crédito para su primer regalo al lanzar. Si otra pareja se apunta con tu código de invitación, se abre para ti un nivel sin comisiones de por vida.",
+  "faq.a7": "Todo el que se apunta a la lista recibe $10 de crédito para su primer pedido de regalo local al lanzar: válido para el primer pedido de regalo local tras el lanzamiento, 90 días desde el lanzamiento y un uso por persona. Si otra pareja se apunta con tu código de invitación, se abre para ti un nivel sin comisiones de por vida.",
   "faq.q8": "¿Qué pasa con mi correo?",
   "faq.a8": "Se usa solo para los avisos de lanzamiento y puedes darte de baja cuando quieras. Tu código de invitación se guarda solo en este dispositivo.",
   "faq.q9": "¿Qué tipo de cambio usáis?",
   "faq.a9": "Los pagos reales se liquidan al tipo del día y te mostramos el importe, el tipo de cambio y la comisión antes de pagar. Las cifras del simulador son ejemplos para entender cómo funciona.",
   "wait.eyebrow": "Lista de espera",
   "wait.h2": "¿Quieres ser<br>el primero en probarlo?",
-  "wait.lead": "Te avisamos primero el día del lanzamiento y te añadimos $10 de crédito para tu primer regalo. Sin pagos.",
+  "wait.lead": "Te avisamos primero el día del lanzamiento y te añadimos $10 de crédito para tu primer pedido de regalo local. Sin pagos.",
+  "credit.note": "Válido para tu primer pedido de regalo local tras el lanzamiento · 90 días desde el lanzamiento · un uso por persona",
   "form.emailLabel": "Correo electrónico",
   "form.emailErr": "Introduce un correo electrónico válido.",
   "form.contactLabel": "Contacto (opcional)",
@@ -2017,19 +2188,34 @@ a{color:inherit}
   "form.myCountryPh": "ej.: Corea",
   "form.ptLabel": "El país de mi pareja",
   "form.partnerCountryPh": "ej.: Suecia",
+  "form.ldLabel": "¿Vives actualmente en un país distinto al de tu pareja?",
+  "opt.ld.abroad": "Relación a distancia, en países distintos",
+  "opt.ld.same": "Mismo país",
+  "opt.ld.soon": "A distancia próximamente",
+  "form.spendLabel": "¿Cuánto gastas de media al mes en regalos y transferencias?",
+  "opt.spend.under50": "Menos de $50",
+  "opt.spend.50to150": "$50–$150",
+  "opt.spend.150to300": "$150–$300",
+  "opt.spend.over300": "$300 o más",
   "form.featLabel": "La función que más quiero usar",
   "opt.gift.t": "Entrega local de regalos",
   "opt.gift.d": "Flores, tartas y tarjetas regalo con mi tarjeta",
-  "opt.wallet.t": "Monedero compartido en pareja",
-  "opt.wallet.d": "Gastos de citas en común, cambio al 0,3 %",
-  "opt.ai.t": "Traducción emocional con IA",
-  "opt.ai.d": "Reescrito con el tono adecuado para vuestra relación",
+  "opt.wallet.t": "Monedero compartido y transferencias (en preparación)",
+  "opt.wallet.d": "Previsto tras una alianza con un proveedor de remesas con licencia",
+  "opt.ai.t": "Traducción emocional y de contexto con IA",
+  "opt.ai.d": "Reescrito con el tono adecuado para vuestra relación y contexto",
   "form.submit": "Apuntarme a la lista",
   "form.sending": "Enviando…",
   "form.save": "Guardar mis datos",
-  "form.consent": "Acepto la recogida y el uso de mi correo y datos de contacto para recibir avisos del lanzamiento y de la lista de espera. (Puedes retirarlo cuando quieras.)",
+  "form.consent": "Acepto la recogida y el uso de mi correo, datos de contacto, país de residencia, situación de distancia, rango de gasto mensual y funciones deseadas para la lista de espera, los avisos de lanzamiento y el estudio de demanda. (Puedo rechazar el consentimiento y retirarlo cuando quiera.)",
   "form.consentErr": "Acepta el uso de tus datos para continuar.",
-  "form.privacy": "Tu correo y tus datos de contacto solo se usan para avisos del lanzamiento. Puedes darte de baja cuando quieras.",
+  "form.privacySummary": "Cómo recogemos y usamos tus datos",
+  "form.privacyPurpose": "Finalidad: registro en la lista de espera, avisos de lanzamiento y estudio de demanda",
+  "form.privacyItems": "Datos: correo, contacto, país de residencia, situación de distancia, rango de gasto mensual, funciones deseadas",
+  "form.privacyRetention": "Conservación: se eliminan al instante tras completar los avisos de lanzamiento o cuando lo solicites (máximo 1 año)",
+  "form.privacyRight": "Derecho a rechazar: puedes rechazar el consentimiento; en ese caso no podrás apuntarte a la lista.",
+  "form.privacyThird": "Los datos de la página en línea se reciben a través del servicio de envío de formularios FormSubmit.",
+  "form.privacy": "Tus datos se usan solo para avisos de lanzamiento y estudio de demanda, y se eliminan al instante cuando pides retirarte.",
   "done.h": "¡Estás en la lista!",
   "done.code": "Tu código de invitación",
   "done.copy": "Copiar",
@@ -2042,14 +2228,15 @@ a{color:inherit}
   "done.inviteCopy": "Copiar mensaje de invitación",
   "done.demo": "Demo: simular que una pareja amiga acepta",
   "done.edit": "Editar mis datos",
-  "invite.msg": "Apúntate conmigo a la lista de espera de WeBridge: es una app de regalos y dinero para parejas internacionales y al lanzar te dan $10 de crédito. Mi código de invitación es {code}.",
+  "invite.msg": "Apúntate conmigo a la lista de espera de WeBridge: es una app de entrega local de regalos para parejas internacionales y al lanzar te dan $10 de crédito. Mi código de invitación es {code}.",
   "toast.updated": "Tus datos se han actualizado.",
   "toast.done": "¡Ya estás dentro! Te tendremos $10 de crédito listos.",
   "toast.copied": "Copiado. Pégalo donde quieras.",
   "toast.copyFail": "El copiado automático está bloqueado. Mantén pulsado el texto seleccionado para copiarlo.",
   "toast.tierAlready": "Tu nivel sin comisiones ya está desbloqueado.",
   "toast.tierOk": "Invitación aceptada. Tu nivel sin comisiones de por vida está desbloqueado.",
-  "foot.p": "Apuntarse a la lista es suscribirse a los avisos de lanzamiento y no implica ningún pago. Los importes y tipos de cambio mostrados son ejemplos y pueden diferir de los del servicio real. Tu código de invitación se guarda en este dispositivo."
+  "foot.p": "Apuntarse a la lista es suscribirse a los avisos de lanzamiento y no implica ningún pago. Los importes y tipos de cambio mostrados son ejemplos y pueden diferir de los del servicio real. El monedero compartido y las transferencias son funciones previstas para lanzarse mediante una alianza con un proveedor de remesas con licencia. Tu código de invitación se guarda en este dispositivo.",
+  "foot.op": "Operado por · Equipo WeBridge"
  }
 };
 
@@ -2150,7 +2337,7 @@ a{color:inherit}
     if (gift === "flower") return fill(t("sim.arrive.flower"), { city: city });
     if (gift === "cake") return fill(t("sim.arrive.cake"), { city: city });
     if (gift === "card") return to === "KR" ? t("sim.arrive.cardKR") : fill(t("sim.arrive.card"), { city: city });
-    return t("sim.arrive.cash");
+    return fill(t("sim.arrive.card"), { city: city });
   }
 
   function renderSim() {
@@ -2159,11 +2346,10 @@ a{color:inherit}
 
     var local = tc.prices[g];
     var amount = rstep(local / tc.rate * fc.rate, fc.cur);
-    var feeRate = g === "cash" ? 0.003 : 0.10;
-    var fee = rstep(amount * feeRate, fc.cur);
+    var fee = rstep(amount * 0.10, fc.cur);
     var flat = rstep(20000 / 1380 * fc.rate, fc.cur);
-    var spread = rstep(amount * 0.03, fc.cur);
-    var trad = rstep(amount + flat + spread, fc.cur);
+    var exCost = rstep(amount * 0.03, fc.cur);
+    var trad = rstep(amount + flat + exCost, fc.cur);
     var wb = amount + fee;
     var save = trad - wb;
 
@@ -2173,16 +2359,16 @@ a{color:inherit}
     void payEl.offsetWidth;
     payEl.classList.add("pop");
 
-    $("simSub").textContent = fill(t(g === "cash" ? "sim.sub.cash" : "sim.sub.gift"), {
+    $("simSub").textContent = fill(t("sim.sub.gift"), {
       a: money(amount, fc.cur),
       f: money(fee, fc.cur)
     });
-    $("simAmountLabel").textContent = t(g === "cash" ? "sim.amount.cash" : "sim.amount.gift");
+    $("simAmountLabel").textContent = t("sim.amount.gift");
     $("rowTrad").style.display = f === tg ? "none" : "";
     $("rowSave").style.display = f === tg ? "none" : "";
     $("simLocal").textContent = "(" + money(local, tc.cur) + ")";
     $("simAmount").textContent = money(amount, fc.cur);
-    $("simFee").textContent = money(fee, fc.cur) + " · " + (g === "cash" ? "0.3%" : "10%");
+    $("simFee").textContent = money(fee, fc.cur) + " · 10%";
     $("simTrad").textContent = money(trad, fc.cur);
     $("simSave").textContent = save > 0 ? money(save, fc.cur) : money(0, fc.cur);
     $("simArrive").textContent = arrivalText(tg, g);
@@ -2233,7 +2419,7 @@ a{color:inherit}
   onChips("data-gift", function (v) { sim.gift = v; });
 
   /* ---------- waitlist ---------- */
-  var wl = { feature: "gift" };
+  var wl = { feature: "gift", ld: "", spend: "" };
   var editing = false;
 
   function syncWlControls() {
@@ -2243,6 +2429,16 @@ a{color:inherit}
       b = feats[i];
       b.setAttribute("aria-pressed", b.getAttribute("data-feat") === wl.feature ? "true" : "false");
     }
+    var lds = document.querySelectorAll("[data-ld]");
+    for (i = 0; i < lds.length; i++) {
+      b = lds[i];
+      b.setAttribute("aria-pressed", b.getAttribute("data-ld") === wl.ld ? "true" : "false");
+    }
+    var sps = document.querySelectorAll("[data-spend]");
+    for (i = 0; i < sps.length; i++) {
+      b = sps[i];
+      b.setAttribute("aria-pressed", b.getAttribute("data-spend") === wl.spend ? "true" : "false");
+    }
   }
 
   (function bindWlChips() {
@@ -2250,6 +2446,20 @@ a{color:inherit}
     for (var i = 0; i < list.length; i++) {
       list[i].addEventListener("click", function () {
         wl.feature = this.getAttribute("data-feat");
+        syncWlControls();
+      });
+    }
+    var lds = document.querySelectorAll("[data-ld]");
+    for (var j = 0; j < lds.length; j++) {
+      lds[j].addEventListener("click", function () {
+        wl.ld = this.getAttribute("data-ld");
+        syncWlControls();
+      });
+    }
+    var sps = document.querySelectorAll("[data-spend]");
+    for (var k = 0; k < sps.length; k++) {
+      sps[k].addEventListener("click", function () {
+        wl.spend = this.getAttribute("data-spend");
         syncWlControls();
       });
     }
@@ -2311,6 +2521,10 @@ a{color:inherit}
     $("contact").value = lsGet(K.contact) || "";
     $("myCountry").value = lsGet(K.myCountry) || "";
     $("partnerCountry").value = lsGet(K.partnerCountry) || "";
+    wl.feature = lsGet(K.feature) || wl.feature || "gift";
+    wl.ld = lsGet(K.longDistance) || "";
+    wl.spend = lsGet(K.monthlySpend) || "";
+    syncWlControls();
     $("consent").checked = true;
     showConsentErr(false);
     $("submitBtn").disabled = false;
@@ -2323,7 +2537,9 @@ a{color:inherit}
       contact: ($("contact").value || "").trim(),
       my: ($("myCountry").value || "").trim(),
       partner: ($("partnerCountry").value || "").trim(),
-      feature: wl.feature
+      feature: wl.feature,
+      ld: wl.ld,
+      spend: wl.spend
     };
   }
 
@@ -2333,6 +2549,8 @@ a{color:inherit}
     lsSet(K.myCountry, d.my);
     lsSet(K.partnerCountry, d.partner);
     lsSet(K.feature, d.feature);
+    lsSet(K.longDistance, d.ld || "");
+    lsSet(K.monthlySpend, d.spend || "");
   }
 
   function completeJoin(already) {
@@ -2359,12 +2577,18 @@ a{color:inherit}
     if (fi) fi.value = FEATURE_KO[d.feature] || d.feature;
     var li = $("langInput");
     if (li) li.value = lang;
+    var ldi = $("ldInput");
+    if (ldi) ldi.value = LD_KO[d.ld] || "";
+    var spi = $("spendInput");
+    if (spi) spi.value = SPEND_KO[d.spend] || "";
 
     var payload = {
       "Email": d.email,
       "Contact": d.contact,
       "My country": d.my,
       "Partner country": d.partner,
+      "Long distance": LD_KO[d.ld] || "",
+      "Monthly spend": SPEND_KO[d.spend] || "",
       "Feature": FEATURE_KO[d.feature] || d.feature,
       "Language": lang,
       "_subject": "WeBridge 사전예약 신청",
@@ -2562,6 +2786,12 @@ a{color:inherit}
     if (fi) fi.value = FEATURE_KO[wl.feature] || wl.feature;
     var li = $("langInput");
     if (li) li.value = lang;
+    var ldi = $("ldInput");
+    if (ldi) ldi.value = LD_KO[wl.ld] || "";
+    var spi = $("spendInput");
+    if (spi) spi.value = SPEND_KO[wl.spend] || "";
+    var p3 = $("privacyThird");
+    if (p3) p3.hidden = !SUBMIT_AJAX;
 
     syncSimControls();
     renderSim();
@@ -2590,6 +2820,8 @@ a{color:inherit}
 
   if (lsGet(K.joined) === "1") {
     wl.feature = lsGet(K.feature) || "gift";
+    wl.ld = lsGet(K.longDistance) || "";
+    wl.spend = lsGet(K.monthlySpend) || "";
     syncWlControls();
     showDone(false);
   }
