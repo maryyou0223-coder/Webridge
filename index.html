@@ -637,9 +637,9 @@ a{color:inherit}
             <span class="hv-pill" data-i18n="hv.pill">3초</span>
           </div>
           <div class="hv-side r">
-            <span class="hv-code">SE</span>
-            <b data-i18n="hv.toCity">스톡홀름</b>
-            <small data-i18n="hv.toSmall">크로나로 도착</small>
+            <span class="hv-code">US</span>
+            <b data-i18n="hv.toCity">뉴욕</b>
+            <small data-i18n="hv.toSmall">달러로 도착</small>
           </div>
         </div>
         <div class="hv-quote">
@@ -714,8 +714,8 @@ a{color:inherit}
             <span class="label" id="toLabel" data-i18n="sim.toLabel">받는 나라 · 파트너</span>
             <div class="chips" role="group" aria-labelledby="toLabel">
               <button class="chip" type="button" data-to="KR" aria-pressed="false"><b data-i18n="country.KR">한국</b> <span>KRW</span></button>
-              <button class="chip" type="button" data-to="SE" aria-pressed="true"><b data-i18n="country.SE">스웨덴</b> <span>SEK</span></button>
-              <button class="chip" type="button" data-to="US" aria-pressed="false"><b data-i18n="country.US">미국</b> <span>USD</span></button>
+              <button class="chip" type="button" data-to="SE" aria-pressed="false"><b data-i18n="country.SE">스웨덴</b> <span>SEK</span></button>
+              <button class="chip" type="button" data-to="US" aria-pressed="true"><b data-i18n="country.US">미국</b> <span>USD</span></button>
               <button class="chip" type="button" data-to="JP" aria-pressed="false"><b data-i18n="country.JP">일본</b> <span>JPY</span></button>
             </div>
             <p class="same-note" id="sameNote" data-i18n="sim.sameNote">같은 나라를 골랐어요. 받는 나라를 바꾸면 국경을 넘는 계산이 보여요.</p>
@@ -726,17 +726,17 @@ a{color:inherit}
               <button class="gift" type="button" data-gift="flower" aria-pressed="true">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 15c-3.3 0-5.5-2.2-5.5-4.6 0-1.7 1.4-2.9 3-2.9.9 0 1.8.4 2.5 1.2.7-.8 1.6-1.2 2.5-1.2 1.6 0 3 1.2 3 2.9 0 2.4-2.2 4.6-5.5 4.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
                 <span class="g-name" data-i18n="gift.flower">꽃다발</span>
-                <span class="g-price num" data-price="flower">349 kr</span>
+                <span class="g-price num" data-price="flower">$45</span>
               </button>
               <button class="gift" type="button" data-gift="cake" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5.5 20v-6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 12V8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="6.5" r="1.6" stroke="currentColor" stroke-width="1.5"/></svg>
                 <span class="g-name" data-i18n="gift.cake">케이크</span>
-                <span class="g-price num" data-price="cake">295 kr</span>
+                <span class="g-price num" data-price="cake">$38</span>
               </button>
               <button class="gift" type="button" data-gift="card" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M3 10.5h18" stroke="currentColor" stroke-width="1.7"/><path d="M7 15h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                 <span class="g-name" id="cardName">로컬 기프트카드</span>
-                <span class="g-price num" data-price="card">400 kr</span>
+                <span class="g-price num" data-price="card">$50</span>
               </button>
             </div>
           </div>
@@ -745,31 +745,31 @@ a{color:inherit}
         <div class="sim-result" id="simResult">
           <div>
             <span class="res-label" data-i18n="sim.resLabel">내 카드로 결제하면</span>
-            <strong class="res-pay num" id="simPay">₩50,500</strong>
-            <span class="res-sub" id="simSub">선물값 45,900원 + 수수료 4,600원</span>
+            <strong class="res-pay num" id="simPay">₩68,300</strong>
+            <span class="res-sub" id="simSub">선물값 62,100원 + 수수료 6,200원</span>
           </div>
           <dl class="res-list">
             <div>
-              <dt><span class="lbl" id="simAmountLabel">선물값</span> <span id="simLocal">(349 kr)</span></dt>
-              <dd class="num" id="simAmount">₩45,900</dd>
+              <dt><span class="lbl" id="simAmountLabel">선물값</span> <span id="simLocal">($45)</span></dt>
+              <dd class="num" id="simAmount">₩62,100</dd>
             </div>
             <div>
               <dt data-i18n="sim.feeLabel">WeBridge 수수료</dt>
-              <dd class="num" id="simFee">₩4,600 · 10%</dd>
+              <dd class="num" id="simFee">₩6,200 · 10%</dd>
             </div>
             <div id="rowTrad">
               <dt data-i18n="sim.tradLabel">은행 송금이라면</dt>
-              <dd class="num" id="simTrad">₩67,300</dd>
+              <dd class="num" id="simTrad">₩84,000</dd>
             </div>
             <div class="save" id="rowSave">
               <dt data-i18n="sim.saveLabel">아끼는 금액</dt>
-              <dd class="num" id="simSave">₩16,800</dd>
+              <dd class="num" id="simSave">₩15,700</dd>
             </div>
           </dl>
           <div class="res-arrive">
             <span class="dot" aria-hidden="true"></span>
             <div>
-              <strong id="simArrive">스톡홀름 제휴 꽃집에서 오늘 안에 배송</strong>
+              <strong id="simArrive">뉴욕 제휴 꽃집에서 오늘 안에 배송</strong>
               <small id="simTime">결제 3초 · 은행 송금은 3~5영업일 걸려요</small>
             </div>
           </div>
@@ -1263,8 +1263,8 @@ a{color:inherit}
   "hv.fromCity": "서울",
   "hv.fromSmall": "원화로 결제",
   "hv.pill": "3초",
-  "hv.toCity": "스톡홀름",
-  "hv.toSmall": "크로나로 도착",
+  "hv.toCity": "뉴욕",
+  "hv.toSmall": "달러로 도착",
   "hv.quoteTitle": "파트너에게 도착한 알림",
   "hv.quoteText": "“오늘 저녁 7시, 생일 꽃다발이 문 앞에 놓였어요. 고마워.”",
   "stat.1b": "전 세계",
@@ -1466,8 +1466,8 @@ a{color:inherit}
   "hv.fromCity": "Seoul",
   "hv.fromSmall": "Paid in won",
   "hv.pill": "3 sec",
-  "hv.toCity": "Stockholm",
-  "hv.toSmall": "Arrives in kronor",
+  "hv.toCity": "New York",
+  "hv.toSmall": "Arrives in dollars",
   "hv.quoteTitle": "The notification your partner gets",
   "hv.quoteText": "“A birthday bouquet was waiting at my door at 7 tonight. Thank you.”",
   "stat.1b": "Worldwide",
@@ -1669,8 +1669,8 @@ a{color:inherit}
   "hv.fromCity": "ソウル",
   "hv.fromSmall": "ウォンで支払い",
   "hv.pill": "3秒",
-  "hv.toCity": "ストックホルム",
-  "hv.toSmall": "クローナで届く",
+  "hv.toCity": "ニューヨーク",
+  "hv.toSmall": "ドルで届く",
   "hv.quoteTitle": "パートナーに届いた通知",
   "hv.quoteText": "「今夜7時、誕生日の花束がドアの前に届いたよ。ありがとう。」",
   "stat.1b": "世界中",
@@ -1872,8 +1872,8 @@ a{color:inherit}
   "hv.fromCity": "首尔",
   "hv.fromSmall": "用韩元支付",
   "hv.pill": "3 秒",
-  "hv.toCity": "斯德哥尔摩",
-  "hv.toSmall": "以克朗送达",
+  "hv.toCity": "纽约",
+  "hv.toSmall": "以美元送达",
   "hv.quoteTitle": "伴侣收到的通知",
   "hv.quoteText": "“今晚 7 点，生日花束已经放在门口了。谢谢你。”",
   "stat.1b": "全球",
@@ -2075,8 +2075,8 @@ a{color:inherit}
   "hv.fromCity": "Seúl",
   "hv.fromSmall": "Pagas en wones",
   "hv.pill": "3 s",
-  "hv.toCity": "Estocolmo",
-  "hv.toSmall": "Llega en coronas",
+  "hv.toCity": "Nueva York",
+  "hv.toSmall": "Llega en dólares",
   "hv.quoteTitle": "La notificación que recibe tu pareja",
   "hv.quoteText": "«Esta noche a las 7 llegó un ramo de cumpleaños a mi puerta. Gracias.»",
   "stat.1b": "Todo el mundo",
@@ -2343,7 +2343,7 @@ a{color:inherit}
   function rstep(v, cur) { var s = stepOf(cur); return Math.max(s, Math.round(v / s) * s); }
 
   /* ---------- simulator ---------- */
-  var sim = { from: "KR", to: "SE", gift: "flower" };
+  var sim = { from: "KR", to: "US", gift: "flower" };
 
   function arrivalText(to, gift) {
     var c = DATA[to];
