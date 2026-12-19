@@ -170,6 +170,8 @@ a{color:inherit}
   font-size:14px;color:var(--sub);font-weight:600;
 }
 .counter .live{margin-right:8px}
+.counter .count-pill{display:none;margin-left:8px;padding:2px 9px;border-radius:999px;background:rgba(37,99,235,.10);color:var(--blue);font-weight:700;font-size:13px;white-space:nowrap}
+.counter .count-pill[data-live="1"]{display:inline-block}
 .live{position:relative;width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
 .live::after{
   content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--blue);
@@ -619,7 +621,7 @@ a{color:inherit}
       </div>
       <p class="credit-note" data-i18n="credit.note">정식 출시 후 첫 현지 선물 주문 시 사용 가능 · 출시일로부터 90일 유효 · 1인 1회</p>
 
-      <p class="counter"><span class="live" aria-hidden="true"></span><span data-i18n="hero.counter">지금 사전예약 오픈 중이에요</span></p>
+      <p class="counter"><span class="live" aria-hidden="true"></span><span data-i18n="hero.counter">지금 사전예약 오픈 중이에요</span><span class="count-pill" data-count hidden></span></p>
 
       <!-- route card -->
       <div class="hv">
@@ -1212,6 +1214,11 @@ a{color:inherit}
   /* 외부 호스팅 빌드에서만 값이 채워진다. null이면 미니앱 저장 방식(localStorage)만 쓴다. */
   var SUBMIT_ENDPOINT = "https://formsubmit.co/400a01c98f3b8d7c3210aee3d62aec30";
   var SUBMIT_AJAX = "https://formsubmit.co/ajax/400a01c98f3b8d7c3210aee3d62aec30";
+  /* 사전예약 저장 + 실시간 예약자 수 API (Google Apps Script 웹 앱) */
+  var WAITLIST_API = "https://script.google.com/macros/s/AKfycbwiGiG-y1BpYi_-HR-ZQJTqHxqiK7xOMeNAD19MnaKsGyGHyQLLa7IYJ4Xba3OL1HvjSg/exec";
+  /* GA4 측정 ID. 값을 넣으면 아래 GA4 블록이 자동으로 켜진다. */
+  var GA4_ID = "";
+  var liveCount = 0;
   var FEATURE_KO = { gift: "현지 선물 배송", wallet: "공동 지갑·송금 (준비 중)", ai: "AI 감정·맥락 번역" };
   var LD_KO = { abroad: "다른 나라에서 장거리 중", same: "같은 나라 거주", soon: "곧 장거리 예정" };
   var SPEND_KO = { under50: "$50 미만", "50to150": "$50~$150", "150to300": "$150~$300", over300: "$300 이상" };
@@ -1250,6 +1257,7 @@ a{color:inherit}
   "hero.lead": "상대 나라 현지 선물 배송부터 AI 감정·맥락 번역까지, 자국 카드로 3초 만에.",
   "hero.desc": "한국 카드로 스웨덴 꽃집에 결제가 되지 않아 기념일을 미뤄 본 적 있다면, 이 앱이 필요합니다.",
   "hero.counter": "지금 사전예약 오픈 중이에요",
+  "hero.count": "이미 {n}명 예약",
   "hv.fromCity": "서울",
   "hv.fromSmall": "원화로 결제",
   "hv.pill": "3초",
@@ -1452,6 +1460,7 @@ a{color:inherit}
   "hero.lead": "From local gift delivery in your partner's country to AI tone and context translation — with your own card, in 3 seconds.",
   "hero.desc": "If you've ever put off an anniversary because your card wouldn't go through at a shop in your partner's country, this app is for you.",
   "hero.counter": "Early access waitlist is now open",
+  "hero.count": "{n} already on the list",
   "hv.fromCity": "Seoul",
   "hv.fromSmall": "Paid in won",
   "hv.pill": "3 sec",
@@ -1654,6 +1663,7 @@ a{color:inherit}
   "hero.lead": "相手の国の現地ギフト配送からAI感情・文脈翻訳まで、自分のカードで3秒で。",
   "hero.desc": "韓国のカードでスウェーデンの花屋に支払えず、記念日を先延ばしにしたことがあるなら、このアプリが必要です。",
   "hero.counter": "事前予約を受付中です",
+  "hero.count": "すでに{n}人が予約",
   "hv.fromCity": "ソウル",
   "hv.fromSmall": "ウォンで支払い",
   "hv.pill": "3秒",
@@ -1856,6 +1866,7 @@ a{color:inherit}
   "hero.lead": "从给对方国家的当地礼物配送到 AI 情感·语境翻译，用本国银行卡 3 秒完成。",
   "hero.desc": "如果你曾因为韩国银行卡在瑞典花店付不了款而推迟纪念日，那你需要这个应用。",
   "hero.counter": "现已开放抢先预约",
+  "hero.count": "已有{n}人预约",
   "hv.fromCity": "首尔",
   "hv.fromSmall": "用韩元支付",
   "hv.pill": "3 秒",
@@ -2058,6 +2069,7 @@ a{color:inherit}
   "hero.lead": "De la entrega local de regalos en el país de tu pareja a la traducción emocional y de contexto con IA: con tu propia tarjeta, en 3 segundos.",
   "hero.desc": "Si alguna vez pospusiste un aniversario porque tu tarjeta no funcionaba en una floristería del país de tu pareja, esta app es para ti.",
   "hero.counter": "Lista de espera abierta",
+  "hero.count": "Ya hay {n} en la lista",
   "hv.fromCity": "Seúl",
   "hv.fromSmall": "Pagas en wones",
   "hv.pill": "3 s",
@@ -2568,6 +2580,74 @@ a{color:inherit}
   }
 
   /* 외부 호스팅(FormSubmit) 빌드용: AJAX 전송 성공 시 완료 화면, 실패 시 폼의 action으로 네이티브 POST */
+  function sourceTag() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var u = q.get("utm_source") || q.get("ref") || "";
+      if (u) return u;
+      if (!document.referrer) return "direct";
+      return document.referrer.replace(/^https?:\/\//, "").split("/")[0];
+    } catch (e) { return ""; }
+  }
+
+  function apiPayload(d) {
+    return {
+      email: d.email,
+      contact: d.contact,
+      myCountry: d.my,
+      partnerCountry: d.partner,
+      longDistance: LD_KO[d.ld] || "",
+      monthlySpend: SPEND_KO[d.spend] || "",
+      feature: FEATURE_KO[d.feature] || d.feature,
+      language: lang,
+      source: sourceTag()
+    };
+  }
+
+  /* 실시간 예약자 수: JSONP로 가져온다(Apps Script는 리디렉션+jsonp가 가장 안전) */
+  function paintCount(n) {
+    liveCount = n || 0;
+    var el = document.querySelector("[data-count]");
+    if (!el) return;
+    if (!liveCount) { el.removeAttribute("data-live"); el.hidden = true; el.textContent = ""; return; }
+    el.textContent = t("hero.count").replace("{n}", String(liveCount));
+    el.hidden = false;
+    el.setAttribute("data-live", "1");
+  }
+  function loadCount() {
+    if (!WAITLIST_API) return;
+    var cb = "wbCount" + Math.floor(Math.random() * 1e6);
+    var s = document.createElement("script");
+    var done = false;
+    function cleanup() {
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    window[cb] = function (res) {
+      done = true;
+      if (res && res.ok) paintCount(res.count);
+      cleanup();
+    };
+    s.src = WAITLIST_API + (WAITLIST_API.indexOf("?") < 0 ? "?" : "&") + "action=count&callback=" + cb + "&t=" + Date.now();
+    s.onerror = function () { if (!done) cleanup(); };
+    document.body.appendChild(s);
+  }
+  loadCount();
+
+  /* GA4: GA4_ID가 있을 때만 로드 */
+  if (GA4_ID) {
+    (function () {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", GA4_ID);
+    })();
+  }
+
   function sendExternal(d, already) {
     var btn = $("submitBtn");
     btn.disabled = true;
@@ -2596,7 +2676,7 @@ a{color:inherit}
       "_captcha": "false"
     };
 
-    var settled = false;
+    var settled = false, pending = 0, anyOk = false;
     function nativePost() {
       btn.disabled = false;
       btn.textContent = editing ? t("form.save") : t("form.submit");
@@ -2604,10 +2684,46 @@ a{color:inherit}
       if (form.getAttribute("action")) form.submit();
       else completeJoin(already);
     }
+    function finish(ok) {
+      if (ok) anyOk = true;
+      pending--;
+      if (pending > 0 || settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (anyOk) {
+        if (WAITLIST_API) paintCount(liveCount + 1);
+        if (window.gtag && GA4_ID) {
+          window.gtag("event", "generate_lead", { method: "waitlist", language: lang, feature: d.feature });
+        }
+        completeJoin(already);
+      } else {
+        nativePost();
+      }
+    }
     var timer = setTimeout(function () {
       if (!settled) { settled = true; nativePost(); }
     }, 9000);
 
+    /* 1) Google 시트에 저장 (Apps Script 웹 앱) */
+    if (WAITLIST_API) {
+      pending++;
+      try {
+        fetch(WAITLIST_API, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(apiPayload(d))
+        }).then(function (r) {
+          return r.ok ? r.json() : null;
+        }).then(function (res) {
+          finish(!!(res && res.ok));
+        }).catch(function () {
+          finish(false);
+        });
+      } catch (e) { finish(false); }
+    }
+
+    /* 2) 운영자 메일 알림 (FormSubmit) */
+    pending++;
     try {
       fetch(SUBMIT_AJAX, {
         method: "POST",
@@ -2617,20 +2733,12 @@ a{color:inherit}
         if (!r.ok) throw new Error("http " + r.status);
         return r.json();
       }).then(function (res) {
-        if (settled) return;
         if (res && String(res.success) === "false") throw new Error("rejected");
-        settled = true;
-        clearTimeout(timer);
-        completeJoin(already);
+        finish(true);
       }).catch(function () {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        nativePost();
+        finish(false);
       });
-    } catch (e) {
-      if (!settled) { settled = true; clearTimeout(timer); nativePost(); }
-    }
+    } catch (e) { finish(false); }
   }
 
   $("wlForm").addEventListener("submit", function (e) {
@@ -2793,6 +2901,7 @@ a{color:inherit}
     var p3 = $("privacyThird");
     if (p3) p3.hidden = !SUBMIT_AJAX;
 
+    if (liveCount) paintCount(liveCount);
     syncSimControls();
     renderSim();
     renderDone();
